@@ -325,7 +325,7 @@ h1, h2, h3 { text-wrap: balance; }
 @media (min-width: 1024px) { .scroll-target { scroll-margin-top: 6rem; } }
 
 /* El titular crece con la pantalla y mantiene dos líneas en ambos idiomas */
-.hero-title { font-size: clamp(1.5rem, 7.9vw, 3.75rem); line-height: 1.12; letter-spacing: -0.01em; }
+.hero-title { font-size: clamp(1.5rem, 7.9vw, 3.75rem); line-height: 1.12; letter-spacing: -0.01em; max-width: 14em; }
 @media (min-width: 640px) { .hero-title { font-size: clamp(3rem, 4.4vw, 4.25rem); } }
 
 /* Oscurece la foto del hero hacia la izquierda, donde va el texto */
