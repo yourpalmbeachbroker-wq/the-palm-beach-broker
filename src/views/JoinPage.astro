@@ -1,0 +1,162 @@
+---
+import '../styles/questionnaire.css';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import FormMeta from '../components/FormMeta.astro';
+import { getDict, type Lang } from '../i18n';
+import { link } from '../i18n/paths';
+import { site, calendarUrl } from '../config/site';
+import { joinQuestions, JOIN_FIELDS as F } from '../data/join';
+
+const { lang } = Astro.props as { lang: Lang };
+const { join: t, meta, common } = getDict(lang);
+const en = getDict('en').join;
+type Text = { title: string; hint?: string; options?: string[] };
+const contactFields = [
+  { name: F.name, label: t.fields.name, type: 'text', auto: 'name' },
+  { name: F.email, label: t.fields.email, type: 'email', auto: 'email' },
+  { name: F.phone, label: t.fields.phone, type: 'tel', auto: 'tel' },
+  { name: F.city, label: t.fields.city, type: 'text', auto: 'address-level2' },
+] as const;
+const idOf = (name: string) => `join-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const count = joinQuestions.length;
+---
+
+<Layout lang={lang} title={meta.joinTitle} description={meta.joinDescription} path="/join" image="join">
+  <Header lang={lang} path="/join" solid />
+  <main>
+    <section class="about-elegant-bg pt-36 pb-20">
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-light uppercase mb-4">{t.title}</h1>
+        <p class="font-serif text-gold text-2xl sm:text-3xl mb-8">{t.subtitle}</p>
+        <div class="w-16 h-px bg-gold mx-auto mb-8"></div>
+        <div class="space-y-5 font-sans text-white/90 leading-relaxed mb-10">
+          {t.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <a href="#apply" class="inline-block bg-gold text-forest-dark font-sans font-semibold text-xs tracking-widest uppercase py-4 px-10 border border-gold hover:bg-white transition-colors duration-300">{t.cta}</a>
+      </div>
+    </section>
+
+    <section class="marble-values py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl sm:text-4xl text-white font-light text-center uppercase mb-10">{t.offerTitle}</h2>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {t.offers.map((offer) => (
+            <li class="value-card !min-h-0 flex items-center gap-4 px-5 py-5 font-sans text-white text-sm">
+              <span class="text-gold" aria-hidden="true">◆</span>{offer}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="apply" class="scroll-target q q-section">
+      <div class="wrap">
+        <div id="join-app">
+          <p class="sub" id="join-welcome">{t.welcome}</p>
+          <div class="steps-head">
+            <strong id="join-step" aria-live="polite" data-template={t.stepOf}>{t.stepOf.replace('{n}', '1')}</strong>
+            <span>{t.time}</span>
+          </div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="join-step"><span id="join-bar"></span></div>
+
+          <form
+            id="join-form"
+            name="agent-application"
+            method="POST"
+            action={link(lang, '/success')}
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            novalidate
+            data-sending={common.sending}
+            data-error-required={common.errorRequired}
+            data-error-email={common.errorEmail}
+            data-error-phone={common.errorPhone}
+            data-error-choice={common.errorChoice}
+          >
+            <FormMeta name="agent-application" lang={lang} />
+
+            <section class="step active" data-section="1">
+              <h2 tabindex="-1">{t.steps[0]}</h2>
+              {contactFields.map((f) => (
+                <div style="margin-bottom:16px">
+                  <label class="field" for={idOf(f.name)} style="margin-bottom:0"><span>{f.label}</span></label>
+                  <input id={idOf(f.name)} type={f.type} name={f.name} autocomplete={f.auto} required data-validate aria-describedby={`${idOf(f.name)}-error`} />
+                  <p id={`${idOf(f.name)}-error`} class="field-error" role="alert" hidden></p>
+                </div>
+              ))}
+              <fieldset data-choices="multi" data-required>
+                <legend>{t.fields.languages}</legend>
+                <div class="checks">
+                  {t.languages.map((label, i) => <button type="button" class="choice" aria-pressed="false" data-value={en.languages[i]}>{label}</button>)}
+                </div>
+                <input type="hidden" name={F.languages} />
+                <p class="field-error" role="alert" hidden></p>
+              </fieldset>
+              <label class="field"><span>{t.fields.website}</span><input type="text" name={F.website} maxlength="200" /></label>
+            </section>
+
+            {joinQuestions.map((q) => {
+              const text = t.questions[q.id] as Text;
+              const values = (en.questions[q.id] as Text).options ?? [];
+              return (
+                <section class="step" data-section={q.step} data-question={q.id}>
+                  <div class="pill pill-dark">{t.steps[q.step - 1]}</div>
+                  <h2 tabindex="-1" id={`${q.id}-title`}>{text.title}</h2>
+                  {text.hint && <p class="sub">{text.hint}</p>}
+                  {q.kind === 'text' ? (
+                    <div>
+                      <textarea id={`join-${q.id}`} name={q.field} required maxlength="2000" data-validate aria-labelledby={`${q.id}-title`} aria-describedby={`join-${q.id}-error`}></textarea>
+                      <p id={`join-${q.id}-error`} class="field-error" role="alert" hidden></p>
+                    </div>
+                  ) : (
+                    <div role="group" aria-labelledby={`${q.id}-title`} data-choices={q.kind} data-required>
+                      <div class="choice-grid">
+                        {text.options!.map((label, i) => (
+                          <button type="button" class="choice" aria-pressed="false" data-value={values[i]}>{label}</button>
+                        ))}
+                      </div>
+                      <input type="hidden" name={q.field} />
+                      <p class="field-error" role="alert" hidden></p>
+                    </div>
+                  )}
+                  {q.id === 'q3' && (
+                    <label class="field" id="brokerage-field" style="margin-top:18px" hidden>
+                      <span>{t.brokerageName}</span>
+                      <input type="text" name={F.brokerage} maxlength="200" autocomplete="organization" />
+                    </label>
+                  )}
+                  {q.id === `q${count}` && (
+                    <p class="consent">{t.consent} <a href={link(lang, '/privacy-policy')}>{common.privacyPolicy}</a></p>
+                  )}
+                </section>
+              );
+            })}
+
+            <p id="join-status" class="field-error" role="alert" hidden>
+              {common.errorSubmit} <a href={`tel:${site.phoneE164}`} style="text-decoration:underline">{site.phoneDisplay}</a>.
+            </p>
+            <div class="nav">
+              <button type="button" class="btn btn-ghost" id="join-back" style="visibility:hidden">{t.back}</button>
+              <button type="button" class="btn btn-primary" id="join-next">{t.next}</button>
+              <button type="submit" class="btn btn-primary" id="join-submit" hidden>{t.submit}</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="join-success" hidden tabindex="-1" role="status" style="text-align:center; outline:none">
+          <h2>{t.successTitle}</h2>
+          <p class="sub">{t.successText}{calendarUrl && ` ${t.successCalendar}`}</p>
+          {calendarUrl && <a href={calendarUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-block">{t.schedule}</a>}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} path="/join" />
+  <WhatsAppButton lang={lang} />
+  <script>
+    import '../scripts/join.ts';
+  </script>
+</Layout>
