@@ -11,7 +11,7 @@ const { lang } = Astro.props as { lang: Lang };
 const { communities: t, properties: p, nav, meta } = getDict(lang);
 // Los textos pendientes se ven en local y en la vista previa, nunca en el sitio publicado.
 const showPending = process.env.CONTEXT !== 'production';
-const btn = 'inline-block text-center font-sans font-semibold text-sm px-6 py-3 rounded-sm border border-forest transition-colors duration-300';
+const btn = 'inline-block text-center font-semibold text-sm px-6 py-3 rounded-sm border border-forest transition-colors duration-300';
 ---
 
 <Layout lang={lang} title={meta.communitiesTitle} description={meta.communitiesDescription} path="/communities">
@@ -19,8 +19,8 @@ const btn = 'inline-block text-center font-sans font-semibold text-sm px-6 py-3 
   <main class="on-cream bg-logo text-forest pt-32 lg:pt-40 pb-24">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-14">
-        <h1 class="font-serif font-medium text-5xl lg:text-6xl mb-4">{t.title}</h1>
-        <p class="font-sans leading-relaxed max-w-2xl mx-auto">{t.intro}</p>
+        <h1 class="font-semibold text-4xl lg:text-5xl mb-4">{t.title}</h1>
+        <p class="leading-relaxed max-w-2xl mx-auto">{t.intro}</p>
         <div class="w-16 h-px bg-gold mx-auto mt-8"></div>
       </div>
 
@@ -31,12 +31,12 @@ const btn = 'inline-block text-center font-sans font-semibold text-sm px-6 py-3 
             <section id={c.slug} class="scroll-target grid md:grid-cols-2 gap-6 md:gap-10 items-center">
               <img src={c.image} alt={t.photoAlt.replace('{name}', c.name)} loading="lazy" class="w-full h-64 md:h-80 object-cover rounded-md bg-forest" />
               <div>
-                <h2 class="font-serif font-medium text-4xl mb-4">{c.name}</h2>
+                <h2 class="font-semibold text-3xl mb-4">{c.name}</h2>
                 {description !== TODO
-                  ? <p class="font-sans leading-relaxed mb-5">{description}</p>
-                  : showPending && <p class="font-sans text-sm border-2 border-dashed border-gold px-4 py-3 mb-5">{TODO}: {t.pending}</p>}
-                <h3 class="font-sans font-semibold text-sm mb-2">{t.sold}</h3>
-                <ul class="font-sans text-sm space-y-1 mb-6">
+                  ? <p class="leading-relaxed mb-5">{description}</p>
+                  : showPending && <p class="text-sm border-2 border-dashed border-gold px-4 py-3 mb-5">{TODO}: {t.pending}</p>}
+                <h3 class="font-semibold text-sm mb-2">{t.sold}</h3>
+                <ul class="text-sm space-y-1 mb-6">
                   {salesIn(c.name).map((sale) => (
                     <li>{sale.address} <span class="opacity-80">({sale.price ? `${p.soldFor} ${sale.price}` : p.recentlySold})</span></li>
                   ))}

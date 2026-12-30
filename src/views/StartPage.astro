@@ -13,7 +13,7 @@ const { lang } = Astro.props as { lang: Lang };
 const { start: t, meta, common } = getDict(lang);
 type Text = { title: string; options?: string[]; label?: string; placeholder?: string };
 const FUB_LEAD_EMAIL = 'thepalmbeachbroker@followupboss.me';
-const big = "font-family:'Cormorant Garamond',serif;font-size:26px;";
+const big = "font-weight:600;font-size:19px;";
 ---
 
 <Layout lang={lang} title={meta.startTitle} description={meta.startDescription} path="/start">

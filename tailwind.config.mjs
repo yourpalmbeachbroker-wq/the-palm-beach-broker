@@ -14,8 +14,8 @@ export default {
         'warm-gray-light': '#b5ada6',
       },
       fontFamily: {
-        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
-        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+        // Una sola familia para todo el sitio: se define en src/styles/fonts.css
+        sans: ['var(--font-base)'],
       },
       backgroundImage: {
         'hero-gradient': 'linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.6) 100%)',

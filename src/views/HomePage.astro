@@ -23,7 +23,7 @@ const { lang } = Astro.props as { lang: Lang };
 const t = getDict(lang);
 ---
 
-<Layout lang={lang} title={t.meta.homeTitle} description={t.meta.homeDescription} path="/" bodyClass="font-sans bg-white text-gray-900">
+<Layout lang={lang} title={t.meta.homeTitle} description={t.meta.homeDescription} path="/" bodyClass="bg-white text-gray-900">
   <Splash lang={lang} />
   <Header lang={lang} path="/" />
   <main>

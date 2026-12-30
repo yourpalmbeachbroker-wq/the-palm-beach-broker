@@ -13,7 +13,7 @@ const resolve = ({ key, path, suffix }: (typeof mainNav)[number]) => ({ label: t
 const main = mainNav.map(resolve);
 const more = moreNav.map(resolve);
 const contact = resolve(contactNav);
-const button = 'inline-block bg-forest text-white font-sans font-semibold text-sm px-6 py-3 rounded-sm hover:bg-forest-dark transition-colors duration-300 whitespace-nowrap';
+const button = 'inline-block bg-forest text-white font-semibold text-sm px-6 py-3 rounded-sm hover:bg-forest-dark transition-colors duration-300 whitespace-nowrap';
 ---
 
 <nav class="on-cream fixed top-0 inset-x-0 z-50 bg-logo border-b border-forest/10" id="main-nav">
@@ -22,7 +22,7 @@ const button = 'inline-block bg-forest text-white font-sans font-semibold text-s
 
     <div class="hidden lg:flex items-center gap-7 xl:gap-9">
       {main.map((item) => (
-        <a href={item.href} class="font-sans font-medium text-[15px] text-forest hover:text-forest-dark hover:underline underline-offset-8 decoration-gold decoration-2 whitespace-nowrap">{item.label}</a>
+        <a href={item.href} class="font-medium text-[15px] text-forest hover:text-forest-dark hover:underline underline-offset-8 decoration-gold decoration-2 whitespace-nowrap">{item.label}</a>
       ))}
       <a href={contact.href} class={button}>{contact.label}</a>
       <LangSwitch lang={lang} path={path} />
@@ -53,10 +53,10 @@ const button = 'inline-block bg-forest text-white font-sans font-semibold text-s
       </div>
     </div>
     <div class="flex flex-col items-center justify-center flex-1 gap-5 py-8 text-center">
-      {main.map((item) => <a href={item.href} class="mobile-link font-serif font-medium text-3xl text-forest">{item.label}</a>)}
+      {main.map((item) => <a href={item.href} class="font-medium mobile-link text-2xl text-forest">{item.label}</a>)}
       <a href={contact.href} class:list={['mobile-link mt-2', button]}>{contact.label}</a>
       <div class="w-12 h-px bg-gold my-1"></div>
-      {more.map((item) => <a href={item.href} class="mobile-link font-sans font-medium text-base text-forest py-1">{item.label}</a>)}
+      {more.map((item) => <a href={item.href} class="mobile-link font-medium text-base text-forest py-1">{item.label}</a>)}
     </div>
     <div class="flex items-center justify-center gap-8 pb-10"><SocialIcons /></div>
   </div>

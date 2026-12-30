@@ -11,7 +11,7 @@ const en = getDict('en').contact;
 const form = 'contact';
 const interests = t.interests.map((label, i) => ({ label, value: en.interests[i] }));
 const languages = t.languages.map((label, i) => ({ label, value: en.languages[i] }));
-const btn = 'inline-block text-center border font-sans text-xs tracking-widest uppercase px-6 py-3 transition-colors duration-300';
+const btn = 'inline-block text-center border text-xs tracking-widest uppercase px-6 py-3 transition-colors duration-300';
 const outline = `${btn} border-white/60 text-white hover:border-gold hover:text-gold`;
 ---
 
@@ -24,10 +24,10 @@ const outline = `${btn} border-white/60 text-white hover:border-gold hover:text-
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
       <div class="flex flex-col justify-center">
-        <h2 class="font-serif text-white text-4xl lg:text-5xl font-light leading-tight uppercase mb-4">{t.title}</h2>
-        <p class="font-serif text-gold text-2xl lg:text-3xl mb-6">{t.subtitle}</p>
+        <h2 class="font-semibold text-white text-3xl lg:text-4xl leading-tight uppercase mb-4 tracking-wide">{t.title}</h2>
+        <p class="font-medium text-gold text-xl lg:text-2xl mb-6">{t.subtitle}</p>
         <div class="w-16 h-px bg-gold mb-8"></div>
-        <p class="font-sans text-white/90 leading-relaxed mb-8">{t.text}</p>
+        <p class="text-white/90 leading-relaxed mb-8">{t.text}</p>
 
         <div class="flex flex-wrap gap-3 mb-10">
           <a href={`tel:${site.phoneE164}`} class={outline}>{t.call}</a>
@@ -38,22 +38,22 @@ const outline = `${btn} border-white/60 text-white hover:border-gold hover:text-
 
         <dl class="space-y-6">
           <div>
-            <dt class="font-sans text-xs tracking-widest uppercase text-white/70 mb-1">{t.phoneLabel}</dt>
-            <dd><a href={`tel:${site.phoneE164}`} class="font-serif text-white text-lg hover:text-gold transition-colors">{site.phoneDisplay}</a></dd>
+            <dt class="text-xs tracking-widest uppercase text-white/70 mb-1">{t.phoneLabel}</dt>
+            <dd><a href={`tel:${site.phoneE164}`} class="font-medium text-white text-base hover:text-gold transition-colors">{site.phoneDisplay}</a></dd>
           </div>
           <div>
-            <dt class="font-sans text-xs tracking-widest uppercase text-white/70 mb-1">{t.emailLabel}</dt>
-            <dd><a href={`mailto:${site.email}`} class="font-serif text-white text-lg hover:text-gold transition-colors break-all">{site.email}</a></dd>
+            <dt class="text-xs tracking-widest uppercase text-white/70 mb-1">{t.emailLabel}</dt>
+            <dd><a href={`mailto:${site.email}`} class="font-medium text-white text-base hover:text-gold transition-colors break-all">{site.email}</a></dd>
           </div>
           <div>
-            <dt class="font-sans text-xs tracking-widest uppercase text-white/70 mb-1">{t.officeLabel}</dt>
-            <dd class="font-serif text-white text-lg">{site.address}</dd>
+            <dt class="text-xs tracking-widest uppercase text-white/70 mb-1">{t.officeLabel}</dt>
+            <dd class="font-medium text-white text-base">{site.address}</dd>
           </div>
         </dl>
       </div>
 
       <div class="bg-black/40 backdrop-blur-md border border-white/20 p-6 sm:p-10">
-        <h3 class="font-serif text-2xl text-white font-light mb-6">{t.formTitle}</h3>
+        <h3 class="font-semibold text-xl text-white mb-6">{t.formTitle}</h3>
         <form
           name={form}
           method="POST"
@@ -79,7 +79,7 @@ const outline = `${btn} border-white/60 text-white hover:border-gold hover:text-
           <Field form={form} name="message" label={t.message} type="textarea" required={false} optionalLabel={common.optional} />
           <FormFooter lang={lang} submit={t.submit} />
         </form>
-        <p id="contact-success" hidden tabindex="-1" role="status" class="font-serif text-2xl text-white leading-relaxed py-8 focus:outline-none">{t.success}</p>
+        <p id="contact-success" hidden tabindex="-1" role="status" class="font-medium text-xl text-white leading-relaxed py-8 focus:outline-none">{t.success}</p>
       </div>
     </div>
   </div>

@@ -21,16 +21,16 @@ const t = getDict(lang).about;
         <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-gold rounded-sm -z-10"></div>
       </div>
       <div>
-        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-light leading-tight uppercase mb-5">{t.meet}</h2>
-        <p class="font-sans text-gold text-base sm:text-lg font-semibold mb-2">{site.ownerTitle[lang]}</p>
-        <p class="font-sans text-white/85 tracking-widest uppercase text-sm mb-6">{site.companyName}</p>
+        <h2 class="font-semibold text-3xl sm:text-4xl xl:text-5xl text-white leading-tight uppercase mb-5 tracking-wide">{t.meet}</h2>
+        <p class="text-gold text-base sm:text-lg font-semibold mb-2">{site.ownerTitle[lang]}</p>
+        <p class="text-white/85 tracking-widest uppercase text-sm mb-6">{site.companyName}</p>
         <div class="w-16 h-px bg-gold mb-8"></div>
-        <div class="space-y-5 font-sans text-white/85 leading-relaxed text-base">
+        <div class="space-y-5 text-white/85 leading-relaxed text-base">
           {t.bio.map((p) => <p>{p}</p>)}
         </div>
         <div class="mt-10 flex flex-wrap gap-4">
-          <a href="#contact" class="inline-block bg-gold text-forest-dark font-sans font-semibold text-xs tracking-widest uppercase px-8 py-4 hover:bg-white transition-colors duration-300">{t.cta}</a>
-          <a href={site.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex items-center border border-white text-white font-sans text-xs tracking-widest uppercase px-8 py-4 hover:border-gold hover:text-gold transition-colors duration-300">Instagram</a>
+          <a href="#contact" class="inline-block bg-gold text-forest-dark font-semibold text-xs tracking-widest uppercase px-8 py-4 hover:bg-white transition-colors duration-300">{t.cta}</a>
+          <a href={site.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex items-center border border-white text-white text-xs tracking-widest uppercase px-8 py-4 hover:border-gold hover:text-gold transition-colors duration-300">Instagram</a>
         </div>
       </div>
     </div>

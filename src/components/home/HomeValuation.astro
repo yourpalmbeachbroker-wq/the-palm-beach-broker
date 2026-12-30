@@ -16,9 +16,9 @@ const timelines = t.timelines.map((label, i) => ({ label, value: en.timelines[i]
 <section id="home-value" class="scroll-target marble-values py-20">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10">
-      <p class="font-sans text-gold tracking-widest uppercase text-sm mb-3">{t.eyebrow}</p>
-      <h2 class="font-serif text-4xl lg:text-5xl text-white font-light uppercase mb-5">{t.title}</h2>
-      <p class="font-sans text-white/85 leading-relaxed max-w-2xl mx-auto">{t.subtitle}</p>
+      <p class="text-gold tracking-widest uppercase text-sm mb-3">{t.eyebrow}</p>
+      <h2 class="font-semibold text-3xl lg:text-4xl text-white uppercase mb-5 tracking-wide">{t.title}</h2>
+      <p class="text-white/85 leading-relaxed max-w-2xl mx-auto">{t.subtitle}</p>
       <div class="w-16 h-px bg-gold mx-auto mt-6"></div>
     </div>
 
@@ -53,7 +53,7 @@ const timelines = t.timelines.map((label, i) => ({ label, value: en.timelines[i]
         </div>
         <FormFooter lang={lang} submit={t.submit} />
       </form>
-      <p id="valuation-success" hidden tabindex="-1" role="status" class="font-serif text-2xl text-white text-center leading-relaxed py-8 focus:outline-none">{t.success}</p>
+      <p id="valuation-success" hidden tabindex="-1" role="status" class="font-medium text-xl text-white text-center leading-relaxed py-8 focus:outline-none">{t.success}</p>
     </div>
   </div>
 </section>

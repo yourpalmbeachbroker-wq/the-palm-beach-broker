@@ -8,7 +8,7 @@ const t = getDict(lang).communities;
 
 <section id="communities" class="scroll-target on-cream bg-logo py-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="font-serif font-medium text-4xl sm:text-5xl text-forest text-center">{t.featured}</h2>
+    <h2 class="font-semibold text-3xl sm:text-4xl text-forest text-center">{t.featured}</h2>
     <div class="w-16 h-px bg-gold mx-auto mt-6 mb-12"></div>
     <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {communities.map((c) => (
@@ -16,13 +16,13 @@ const t = getDict(lang).communities;
           <a href={link(lang, '/communities', `#${c.slug}`)} class="group relative block h-64 overflow-hidden rounded-md bg-forest">
             <img src={c.image} alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></span>
-            <span class="absolute inset-x-0 bottom-0 p-5 font-serif font-semibold text-2xl text-white">{c.name}</span>
+            <span class="font-medium absolute inset-x-0 bottom-0 p-5 text-xl text-white">{c.name}</span>
           </a>
         </li>
       ))}
     </ul>
     <p class="text-center mt-10">
-      <a href={link(lang, '/communities')} class="inline-block font-sans font-semibold text-sm text-forest border border-forest px-8 py-3 rounded-sm hover:bg-forest hover:text-white transition-colors duration-300">{t.all}</a>
+      <a href={link(lang, '/communities')} class="inline-block font-semibold text-sm text-forest border border-forest px-8 py-3 rounded-sm hover:bg-forest hover:text-white transition-colors duration-300">{t.all}</a>
     </p>
   </div>
 </section>

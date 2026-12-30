@@ -17,10 +17,10 @@ const details = [`${sale.beds} ${t.bed}`, `${sale.baths} ${t.bath}`, t.types[sal
     </div>
   </div>
   <div class="flex-1 p-6 space-y-3">
-    <p class="font-sans text-[11px] tracking-[0.25em] uppercase text-gold">{sale.city}</p>
-    <h3 class="font-serif text-lg text-white">{sale.address}</h3>
-    <p class="font-sans text-sm text-white/80">{details}</p>
-    <p class="font-sans text-sm text-white/90">{sale.price ? `${t.soldFor} ${sale.price}` : t.recentlySold}</p>
+    <p class="text-[11px] tracking-[0.25em] uppercase text-gold">{sale.city}</p>
+    <h3 class="font-semibold text-base text-white">{sale.address}</h3>
+    <p class="text-sm text-white/80">{details}</p>
+    <p class="text-sm text-white/90">{sale.price ? `${t.soldFor} ${sale.price}` : t.recentlySold}</p>
   </div>
   <div class="px-6 pb-6 mt-auto">
     <a href={sale.zillowUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t.details}: ${sale.address}`} class="inline-flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-gold hover:text-white">

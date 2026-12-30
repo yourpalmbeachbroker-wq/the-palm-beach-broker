@@ -13,14 +13,14 @@ const sections = t.sections as Section[];
   <Header lang={lang} path="/privacy-policy" />
   <main class="bg-forest pt-36 pb-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="font-sans text-gold tracking-widest uppercase text-sm mb-3">{t.eyebrow}</p>
-      <h1 class="font-serif text-4xl lg:text-5xl text-white font-light leading-tight mb-6">{t.title}</h1>
+      <p class="text-gold tracking-widest uppercase text-sm mb-3">{t.eyebrow}</p>
+      <h1 class="font-semibold text-3xl lg:text-4xl text-white leading-tight mb-6">{t.title}</h1>
       <div class="w-16 h-px bg-gold mb-8"></div>
-      <div class="space-y-8 font-sans text-white/85 leading-relaxed text-base">
+      <div class="space-y-8 text-white/85 leading-relaxed text-base">
         <p>{t.intro}</p>
         {sections.map((s) => (
           <div>
-            <h2 class="font-serif text-2xl text-gold font-light mb-3">{s.title}</h2>
+            <h2 class="font-semibold text-xl text-gold mb-3">{s.title}</h2>
             {s.text && <p>{s.text}</p>}
             {s.items && (
               <div class="space-y-4 pl-4 border-l-2 border-gold/30">

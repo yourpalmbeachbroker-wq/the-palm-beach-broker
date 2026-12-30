@@ -232,7 +232,7 @@
       "s4": { "title": "¿Cuántos años tiene el techo?", "options": ["0 - 5 años", "6 - 10 años", "11 - 15 años", "16+ años", "No lo sé"] },
       "s5": { "title": "¿Hay gravámenes o asuntos legales sobre la propiedad?", "options": ["No", "Sí", "No lo sé"], "label": "Si es así, descríbelo brevemente (opcional)", "placeholder": "Detalles opcionales..." },
       "s6": { "title": "¿La propiedad está alquilada o vacía?", "options": ["Vive el propietario", "Alquilada", "Vacía"] },
-      "s7": { "title": "¿Cuándo piensas mudarte?", "label": "Fecha aproximada o plan de mudanza", "placeholder": "p. ej. Después del cierre, junio de 2026, me mudo de ciudad..." },
+      "s7": { "title": "¿Cuándo piensas mudarte?", "label": "Fecha aproximada o plan de mudanza", "placeholder": "p. ej. Después del cierre, junio de 2026..." },
       "s8": { "title": "¿Cuál es el mejor momento para contactarte?", "options": ["Mañana", "Tarde", "Noche", "Cualquier momento"] },
       "s9": { "title": "¿Prefieres mensaje de texto o llamada?", "options": ["Texto", "Llamada", "Cualquiera"] }
     },

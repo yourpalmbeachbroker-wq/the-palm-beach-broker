@@ -79,4 +79,5 @@ El QR (`public/qr/`) apunta al dominio definitivo: funcionará al publicar.
 - Datos de la compañía, cargo, logo y beneficios de /join: `src/config/site.ts`
 - Menús (encabezado, móvil y footer): `src/config/navigation.ts`
 - Comunidades: `src/data/communities.ts`
+- Tipografía: `src/styles/fonts.css` (Montserrat para todo el sitio, servida desde el propio dominio)
 - Textos: `src/i18n/en.json` y `es.json` (`_revisionHumana` lista lo que debe revisar una persona)
