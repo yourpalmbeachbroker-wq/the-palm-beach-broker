@@ -1,0 +1,31 @@
+---
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { getDict, type Lang } from '../i18n';
+import { link } from '../i18n/paths';
+import { site } from '../config/site';
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const t = getDict(lang);
+---
+
+<footer class="bg-black text-white py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center font-sans">
+    <Logo class="w-[139px] h-[80px] mx-auto mb-5" />
+    <h2 class="font-serif text-xl mb-1">{site.companyName}</h2>
+    <p class="text-gold text-sm mb-1">{t.footer.tagline}</p>
+    <p class="text-white/70 text-xs mb-4">{t.footer.serving}</p>
+    <p class="text-white/80 text-xs mb-1">{site.ownerName}, {site.ownerTitle[lang]}</p>
+    <!-- Dirección: ver addressConfirmed en src/config/site.ts -->
+    <p class="text-white/70 text-xs mb-1">{site.address}</p>
+    <p class="text-xs mb-5"><a href={`mailto:${site.email}`} class="text-white/70 hover:text-gold underline">{site.email}</a></p>
+    <p class="mb-3">
+      <a href={link(lang, '/join')} class="inline-block text-gold hover:text-white uppercase tracking-widest text-xs py-2">{t.footer.join}</a>
+    </p>
+    <LangSwitch lang={lang} path={path} class="mb-4" />
+    <p class="text-white/60 text-xs">
+      &copy; {new Date().getFullYear()} {site.companyDisplay}. {t.footer.rights}
+      <a href={link(lang, '/privacy-policy')} class="underline hover:text-gold ml-1">{t.common.privacyPolicy}</a>
+    </p>
+  </div>
+</footer>
