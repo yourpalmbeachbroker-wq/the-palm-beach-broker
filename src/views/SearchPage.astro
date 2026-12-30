@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { partners } from '../data/partners';
+import { getDict, type Lang } from '../i18n';
+import { link } from '../i18n/paths';
+const { lang } = Astro.props as { lang: Lang };
+const { search: t, meta, partners: p } = getDict(lang);
+const btn = 'font-sans font-semibold text-xs tracking-widest uppercase px-6 py-4 border transition-colors duration-300 text-center';
+const outline = `${btn} border-white/60 text-white hover:border-gold hover:text-gold`;
+const contact = (topic: string) => link(lang, '/', `?topic=${topic}#contact`);
+---
+
+<Layout lang={lang} title={meta.searchTitle} description={meta.searchDescription} path="/search">
+  <Header lang={lang} path="/search" solid />
+  <main class="marble-values pt-36 pb-24 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-serif text-4xl lg:text-6xl text-white font-light uppercase mb-4">{t.title}</h1>
+      <p class="font-serif text-gold text-2xl mb-6">{t.subtitle}</p>
+      <div class="w-16 h-px bg-gold mx-auto mb-10"></div>
+
+      <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-3 mb-4">
+        <a href="#idx-search" class={`${btn} bg-gold border-gold text-forest-dark hover:bg-white`}>{t.buttons.search}</a>
+        <button type="button" id="save-property" aria-describedby="save-note" class={outline}>{t.buttons.save}</button>
+        <a href={contact('showing')} class={outline}>{t.buttons.showing}</a>
+        <a href={contact('info')} class={outline}>{t.buttons.info}</a>
+        <a href={contact('alert')} class={outline}>{t.buttons.alert}</a>
+      </div>
+      <p id="save-note" role="status" class="font-sans text-sm text-white/90 min-h-[1.5rem] mb-8"></p>
+
+      <!--
+        CONTENEDOR IDX. Cuando se elija proveedor, reemplaza el contenido de #idx-search
+        por su widget o iframe. Requisitos y opciones: docs/IDX.md
+      -->
+      <section id="idx-search" class="scroll-target border border-gold/40 bg-black/20 px-6 py-14 sm:px-12">
+        <h2 class="font-serif text-3xl text-white font-light mb-4">{t.soonTitle}</h2>
+        <p class="font-sans text-white/85 leading-relaxed max-w-2xl mx-auto mb-10">{t.soonText}</p>
+        <ul class="flex flex-wrap justify-center gap-x-10 gap-y-4">
+          {partners.map((partner) => (
+            <li><a href={partner.url} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name}: ${p.explore}`} class="font-serif text-xl text-gold underline underline-offset-4 hover:text-white">{partner.name}</a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </main>
+  <Footer lang={lang} path="/search" />
+  <WhatsAppButton lang={lang} />
+
+  <script is:inline define:vars={{ message: t.saveSoon }}>
+    document.getElementById('save-property').addEventListener('click', function () {
+      document.getElementById('save-note').textContent = message;
+    });
+  </script>
+</Layout>
