@@ -3,7 +3,7 @@
 Estado: **solo preparado**. `/search` tiene el contenedor `#idx-search` (en `src/views/SearchPage.astro`) donde irá el widget o iframe. No hay proveedor contratado ni claves.
 
 ## Requisitos
-1. **Membresía en el MLS con la compañía nueva.** El MLS probable es BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors). Confirmar que The Palm Beach Broker Corp ya figura como oficina participante, no CGI Realty.
+1. **Membresía en el MLS con la compañía nueva.** El MLS probable es BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors). Confirmar que The Palm Beach Broker Corp ya figura como oficina participante.
 2. **Acuerdo de datos.** BeachesMLS exige un acuerdo escrito aparte para usar datos IDX o VOW ([acuerdo de participante, 2021](https://rworld.com/s/2021-BeachesMLS-Participant-Agreement.pdf)).
 3. **Proveedor aprobado.** BeachesMLS publica su lista y ofrece el feed IDX sin costo a sus suscriptores ([rworld.com/idx](https://rworld.com/idx)). El proveedor cobra aparte.
 4. **Reglas de presentación.** Entre otras, identificar a la compañía y la fuente de los datos. Revisar las reglas vigentes antes de publicar.

@@ -11,8 +11,10 @@ const details = [`${sale.beds} ${t.bed}`, `${sale.baths} ${t.bath}`, t.types[sal
   {sale.featuredNew && <div class="just-sold-banner sale-badge-hidden" aria-hidden="true">{t.recentlySold}</div>}
   <div class="relative overflow-hidden">
     <img src={sale.image} alt={`${sale.address}, ${sale.city}`} class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-    <span class="absolute top-4 left-4 bg-emerald-800 text-[10px] tracking-[0.2em] uppercase px-3 py-1 text-white">{t.sold}</span>
-    <span class="absolute top-4 right-4 bg-gold text-[10px] tracking-[0.15em] uppercase px-3 py-1 text-black">{t[sale.role]}</span>
+    <div class="absolute top-4 inset-x-4 flex flex-wrap items-start justify-between gap-2">
+      <span class="bg-emerald-800 text-[10px] tracking-[0.2em] uppercase px-3 py-1 text-white">{t.sold}</span>
+      <span class="bg-gold text-[10px] tracking-[0.15em] uppercase px-3 py-1 text-black">{t[sale.role]}</span>
+    </div>
   </div>
   <div class="flex-1 p-6 space-y-3">
     <p class="font-sans text-[11px] tracking-[0.25em] uppercase text-gold">{sale.city}</p>
