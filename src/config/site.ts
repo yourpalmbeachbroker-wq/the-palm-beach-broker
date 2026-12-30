@@ -1,6 +1,5 @@
 // Datos centrales del sitio. Cambia aquí y se actualiza en todas las páginas,
 // formularios, política de privacidad y correos automáticos.
-export const TODO = 'TODO_CONFIRMAR';
 
 export type Lang = 'en' | 'es';
 
@@ -11,18 +10,12 @@ export const site = {
   companyDisplay: 'The Palm Beach Broker Corp', // mismo nombre, para usar dentro de frases
   tagline: 'Real Estate With Integrity',
 
-  // Razón social pendiente de confirmar.
-  // Mientras sea TODO, los textos legales muestran companyName (ver legalEntityText).
-  legalEntity: TODO as string,
+  // Razón social: formularios y política de privacidad.
+  legalEntity: 'The Palm Beach Broker Corp',
 
   ownerName: 'Danieyis Jimenez',
-  // Cargo completo (About y footer).
+  // Cargo: About, encabezado, footer, metadatos y firma de los correos.
   ownerTitle: {
-    en: 'Founder, CEO & Licensed Real Estate Broker',
-    es: 'Fundadora, CEO y corredora de bienes raíces con licencia',
-  },
-  // Cargo corto (encabezado, metadatos y firma del correo a candidatos).
-  ownerShortTitle: {
     en: 'Founder & Licensed Real Estate Broker',
     es: 'Fundadora y corredora de bienes raíces con licencia',
   },
@@ -32,10 +25,10 @@ export const site = {
   email: 'yourpalmbeachbroker@gmail.com',
 
   address: '3038 S Jog Road, Greenacres, FL 33467',
-  addressConfirmed: false, // cambia a true cuando Danieyis la confirme
+  addressConfirmed: true,
 
-  // Enlace del calendario. Mientras sea TODO, los botones de agendar quedan ocultos.
-  calendarUrl: TODO as string,
+  // Sección "What We Offer" de /join. Pendiente de la decisión de Dani: true la muestra.
+  showBenefits: false,
 
   instagram: 'https://www.instagram.com/yourpalmbeachbroker/',
 
@@ -44,16 +37,4 @@ export const site = {
   logo: { src: '/logos/logo.jpeg', padded: true },
 };
 
-export const isSet = (value: string) => value !== '' && value !== TODO;
-
-export const legalEntityText = isSet(site.legalEntity) ? site.legalEntity : site.companyName;
-export const calendarUrl = isSet(site.calendarUrl) ? site.calendarUrl : null;
 export const whatsappUrl = `https://wa.me/${site.phoneE164.replace(/\D/g, '')}`;
-
-export const pendingItems = (): string[] => {
-  const out: string[] = [];
-  if (!isSet(site.legalEntity)) out.push('legalEntity (razón social)');
-  if (!site.addressConfirmed) out.push('address (dirección sin confirmar)');
-  if (!isSet(site.calendarUrl)) out.push('calendarUrl (enlace del calendario)');
-  return out;
-};

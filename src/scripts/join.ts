@@ -1,5 +1,5 @@
 // Cuestionario de agentes: una pregunta por pantalla, con barra de avance.
-import { fillCampaign, fieldError, sendToCrm, sendToNetlify, showError, validateFields } from './forms';
+import { fillCampaign, fieldError, sendCrmFirst, showError, validateFields } from './forms';
 import { MULTI_SEPARATOR } from '../data/join';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -100,9 +100,7 @@ form.addEventListener('submit', async (e) => {
   submit.disabled = back.disabled = true;
   submit.textContent = form.dataset.sending!;
 
-  // Primero Follow Up Boss. Si falla, o si no se pudo avisar por correo, queda en Netlify Forms.
-  const crm = await sendToCrm(form);
-  const ok = (crm.saved && crm.notified) || (await sendToNetlify(form)) || crm.saved;
+  const ok = await sendCrmFirst(form);
 
   submit.disabled = back.disabled = false;
   submit.textContent = label;

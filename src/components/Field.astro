@@ -4,7 +4,7 @@ interface Props {
   form: string;
   name: string;
   label: string;
-  type?: 'text' | 'email' | 'tel' | 'number' | 'select' | 'textarea';
+  type?: 'text' | 'email' | 'tel' | 'number' | 'date' | 'time' | 'select' | 'textarea';
   required?: boolean;
   optionalLabel?: string;
   /** Para select: el valor se envía en inglés y la etiqueta se muestra en el idioma actual. */
@@ -32,7 +32,7 @@ const shared = { id, name, required, autocomplete, 'data-validate': '', 'aria-de
   ) : type === 'textarea' ? (
     <textarea {...shared} rows="4" class={`${base} bg-white/10 resize-none`}></textarea>
   ) : (
-    <input {...shared} type={type} class={`${base} bg-white/10`} />
+    <input {...shared} type={type} class={`${base} bg-white/10`} style={type === 'date' || type === 'time' ? 'color-scheme: dark; min-height: 2.9rem;' : undefined} />
   )}
   <p id={`${id}-error`} class="field-error" role="alert" hidden></p>
 </div>

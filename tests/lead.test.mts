@@ -102,6 +102,27 @@ test('valoración: evento con la fuente correcta', async () => {
   assert.equal(calls[0].body.type, 'Seller Inquiry');
 });
 
+const appointment = {
+  'form-name': 'appointment-request', 'Full Name': 'Joe Doe', email: 'joe@example.com', 'Phone Number': '5615550101',
+  'Preferred Date': '2027-01-15', 'Preferred Time': '14:30', Message: 'Hola', Language: 'Spanish',
+};
+
+test('cita: evento en FUB y correo con fecha y hora', async () => {
+  const { calls, mails, deps } = setup();
+  assert.deepEqual((await handleLead(appointment, deps)).body, { saved: true, notified: true });
+  assert.equal(calls[0].path, '/events');
+  assert.equal(calls[0].body.source, 'Website - Appointment Request');
+  assert.match(calls[0].body.message, /Friday, January 15, 2027, 2:30 PM/);
+  assert.deepEqual(mails.map((m) => [m.to, m.replyTo]), [['owner@example.com', 'joe@example.com']]);
+});
+
+test('cita: fecha u hora inválidas se rechazan, y si FUB falla se informa', async () => {
+  const { deps } = setup([], { 'POST /events': [500] });
+  assert.equal((await handleLead({ ...appointment, 'Preferred Date': 'mañana' }, deps)).status, 400);
+  assert.equal((await handleLead({ ...appointment, 'Preferred Time': '25:00' }, deps)).status, 400);
+  assert.equal((await handleLead(appointment, deps)).body.saved, false);
+});
+
 test('lead flow archivado (204) cuenta como fallo', async () => {
   const { deps } = setup([], { 'POST /events': [204] });
   assert.equal((await handleLead(valuation, deps)).body.saved, false);

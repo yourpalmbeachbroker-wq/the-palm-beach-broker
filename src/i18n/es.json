@@ -4,7 +4,6 @@
     "privacy": "Traducción de un texto legal. Debe revisarla un abogado o la compañía.",
     "common.consent": "Consentimiento legal para llamadas, correos y SMS.",
     "start.consent": "Consentimiento legal.",
-    "join.consent": "Consentimiento legal nuevo para candidatos (no venía en la guía, tampoco en inglés).",
     "testimonials.reviews": "Traducción de palabras de clientes: confirmar que respeta lo que dijeron.",
     "about.bio": "Biografía en primera persona: Danieyis debe confirmar que suena como ella.",
     "common.tagline": "Traducción del eslogan: confirmar si se traduce o se deja en inglés.",
@@ -14,7 +13,7 @@
   },
   "meta": {
     "homeTitle": "{companyDisplay} | Bienes raíces en el condado de Palm Beach, Florida",
-    "homeDescription": "{companyDisplay}. Bienes raíces con integridad. {owner}, {ownerShortTitle}, al servicio de compradores y vendedores en todo el condado de Palm Beach.",
+    "homeDescription": "{companyDisplay}. Bienes raíces con integridad. {owner}, {ownerTitle}, al servicio de compradores y vendedores en todo el condado de Palm Beach.",
     "startTitle": "¿Quieres comprar o vender? | {companyDisplay}",
     "startDescription": "Cuéntanos un poco sobre tus metas y {owner} se comunicará contigo personalmente.",
     "successTitle": "Gracias | {companyDisplay}",
@@ -47,6 +46,7 @@
     "errorRequired": "Completa este campo.",
     "errorEmail": "Escribe un correo electrónico válido.",
     "errorPhone": "Escribe un número de teléfono válido.",
+    "errorDate": "Elige la fecha de hoy o una posterior.",
     "errorChoice": "Elige al menos una opción.",
     "errorSubmit": "No pudimos enviar tu información. Inténtalo de nuevo, o llámanos o envíanos un mensaje de texto al",
     "consent": "Acepto que {entity} se comunique conmigo por llamada, correo electrónico y mensaje de texto sobre servicios de bienes raíces. Para dejar de recibir mensajes, puedes responder 'stop' en cualquier momento, o 'help' para recibir ayuda. También puedes usar el enlace para cancelar la suscripción en los correos. Pueden aplicarse tarifas de mensajes y datos. La frecuencia de los mensajes puede variar."
@@ -151,7 +151,7 @@
     "call": "Llámanos",
     "textUs": "Envíanos un texto",
     "whatsapp": "WhatsApp",
-    "schedule": "Agenda una consulta",
+    "appointment": "Solicita una cita",
     "formTitle": "Envía un mensaje",
     "firstName": "Nombre",
     "lastName": "Apellido",
@@ -169,6 +169,18 @@
       "info": "Me gustaría recibir más información sobre esta propiedad. Dirección o enlace: ",
       "alert": "Me gustaría recibir alertas de propiedades nuevas. Ciudades, rango de precio, habitaciones y baños: "
     }
+  },
+  "appointment": {
+    "title": "Solicita una cita",
+    "subtitle": "Dinos qué momento te conviene más. Danieyis se pondrá en contacto contigo para confirmar la fecha y la hora.",
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Número de teléfono",
+    "date": "Fecha preferida",
+    "time": "Hora preferida",
+    "message": "Mensaje",
+    "submit": "Solicitar una cita",
+    "success": "¡Gracias! Recibimos tu solicitud. Danieyis se pondrá en contacto contigo para confirmar la fecha y la hora de tu cita."
   },
   "footer": {
     "tagline": "Bienes raíces con integridad.",
@@ -294,9 +306,7 @@
     "next": "Siguiente",
     "submit": "Enviar mi solicitud",
     "successTitle": "¡Gracias por tu solicitud!",
-    "successText": "Revisaré personalmente tu solicitud.",
-    "successCalendar": "Puedes agendar una llamada inicial a continuación.",
-    "schedule": "Agendar una entrevista",
+    "successText": "Danieyis revisará personalmente tu solicitud y se pondrá en contacto contigo para coordinar la entrevista.",
     "homeEyebrow": "Para agentes de bienes raíces"
   },
   "email": {

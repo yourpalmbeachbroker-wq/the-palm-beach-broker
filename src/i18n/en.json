@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeTitle": "{companyDisplay} | Real Estate in Palm Beach County, Florida",
-    "homeDescription": "{companyDisplay}. Real Estate With Integrity. {owner}, {ownerShortTitle}, serving buyers and sellers throughout Palm Beach County.",
+    "homeDescription": "{companyDisplay}. Real Estate With Integrity. {owner}, {ownerTitle}, serving buyers and sellers throughout Palm Beach County.",
     "startTitle": "Looking to Buy or Sell? | {companyDisplay}",
     "startDescription": "Tell us a little about your real estate goals and {owner} will personally reach out.",
     "successTitle": "Thank You | {companyDisplay}",
@@ -34,6 +34,7 @@
     "errorRequired": "Please complete this field.",
     "errorEmail": "Please enter a valid email address.",
     "errorPhone": "Please enter a valid phone number.",
+    "errorDate": "Please choose today or a later date.",
     "errorChoice": "Please choose at least one option.",
     "errorSubmit": "We couldn't send your information. Please try again, or call or text us at",
     "consent": "I agree to be contacted by {entity} via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary."
@@ -138,7 +139,7 @@
     "call": "Call Us",
     "textUs": "Text Us",
     "whatsapp": "WhatsApp",
-    "schedule": "Schedule a Consultation",
+    "appointment": "Request an Appointment",
     "formTitle": "Send a Message",
     "firstName": "First Name",
     "lastName": "Last Name",
@@ -156,6 +157,18 @@
       "info": "I would like more information about this property. Address or link: ",
       "alert": "I would like to receive alerts for new properties. Cities, price range, bedrooms and bathrooms: "
     }
+  },
+  "appointment": {
+    "title": "Request an Appointment",
+    "subtitle": "Tell us when works best for you. Danieyis will contact you to confirm the date and time.",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "date": "Preferred Date",
+    "time": "Preferred Time",
+    "message": "Message",
+    "submit": "Request an Appointment",
+    "success": "Thank you! We received your request. Danieyis will contact you to confirm the date and time of your appointment."
   },
   "footer": {
     "tagline": "Real Estate With Integrity.",
@@ -281,9 +294,7 @@
     "next": "Next",
     "submit": "Submit My Application",
     "successTitle": "Thank you for applying!",
-    "successText": "I'll personally review your application.",
-    "successCalendar": "You can schedule an introductory call below.",
-    "schedule": "Schedule an Interview",
+    "successText": "Danieyis will personally review your application and contact you to coordinate your interview.",
     "homeEyebrow": "For Real Estate Agents"
   },
   "email": {

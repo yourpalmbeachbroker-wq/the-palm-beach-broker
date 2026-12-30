@@ -1,4 +1,4 @@
-// POST /api/lead: recibe /join y Home Valuation, y los registra en Follow Up Boss.
+// POST /api/lead: recibe /join, Home Valuation y las solicitudes de cita, y los registra en Follow Up Boss.
 import { handleLead } from '../lib/leads.mts';
 import { createMailer } from '../lib/mail.mts';
 import { site } from '../../src/config/site.ts';

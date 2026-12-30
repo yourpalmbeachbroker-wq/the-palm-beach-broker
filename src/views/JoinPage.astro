@@ -7,7 +7,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 import FormMeta from '../components/FormMeta.astro';
 import { getDict, type Lang } from '../i18n';
 import { link } from '../i18n/paths';
-import { site, calendarUrl } from '../config/site';
+import { site } from '../config/site';
 import { joinQuestions, JOIN_FIELDS as F } from '../data/join';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -39,18 +39,20 @@ const count = joinQuestions.length;
       </div>
     </section>
 
-    <section class="marble-values py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="font-serif text-3xl sm:text-4xl text-white font-light text-center uppercase mb-10">{t.offerTitle}</h2>
-        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {t.offers.map((offer) => (
-            <li class="value-card !min-h-0 flex items-center gap-4 px-5 py-5 font-sans text-white text-sm">
-              <span class="text-gold" aria-hidden="true">◆</span>{offer}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    {site.showBenefits && (
+      <section class="marble-values py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="font-serif text-3xl sm:text-4xl text-white font-light text-center uppercase mb-10">{t.offerTitle}</h2>
+          <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {t.offers.map((offer) => (
+              <li class="value-card !min-h-0 flex items-center gap-4 px-5 py-5 font-sans text-white text-sm">
+                <span class="text-gold" aria-hidden="true">◆</span>{offer}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
 
     <section id="apply" class="scroll-target q q-section">
       <div class="wrap">
@@ -148,8 +150,7 @@ const count = joinQuestions.length;
 
         <div id="join-success" hidden tabindex="-1" role="status" style="text-align:center; outline:none">
           <h2>{t.successTitle}</h2>
-          <p class="sub">{t.successText}{calendarUrl && ` ${t.successCalendar}`}</p>
-          {calendarUrl && <a href={calendarUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-block">{t.schedule}</a>}
+          <p class="sub">{t.successText}</p>
         </div>
       </div>
     </section>

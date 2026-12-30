@@ -35,6 +35,21 @@ export async function sendToCrm(form: HTMLFormElement): Promise<{ saved: boolean
   }
 }
 
+/** Follow Up Boss primero. Si falla, o si no se pudo avisar por correo, queda en Netlify Forms. */
+export async function sendCrmFirst(form: HTMLFormElement): Promise<boolean> {
+  const crm = await sendToCrm(form);
+  return (crm.saved && crm.notified) || (await sendToNetlify(form)) || crm.saved;
+}
+
+/** Netlify Forms siempre guarda el envío; el CRM es un paso adicional. */
+async function sendBoth(form: HTMLFormElement): Promise<boolean> {
+  const [stored, crm] = await Promise.all([
+    sendToNetlify(form),
+    form.dataset.crm === 'true' ? sendToCrm(form) : { saved: false },
+  ]);
+  return stored || crm.saved;
+}
+
 /** Copia los parámetros UTM de la URL al campo oculto del formulario. */
 export function fillCampaign(form: HTMLFormElement) {
   const input = form.elements.namedItem('Campaign');
@@ -50,6 +65,7 @@ export function fieldError(field: Field, form: HTMLFormElement): string {
   if (field.required && !value) return form.dataset.errorRequired ?? '';
   if (value && field.type === 'email' && !isEmail(value)) return form.dataset.errorEmail ?? '';
   if (value && field.type === 'tel' && !isPhone(value)) return form.dataset.errorPhone ?? '';
+  if (field.validity.rangeUnderflow && field.type === 'date') return form.dataset.errorDate ?? '';
   if (!field.validity.valid) return form.dataset.errorRequired ?? '';
   return '';
 }
@@ -82,6 +98,12 @@ function setUp(form: HTMLFormElement) {
   const label = button.textContent;
   const success = document.getElementById(form.dataset.success!)!;
 
+  // Las citas se piden de hoy en adelante, según la fecha del visitante.
+  form.querySelectorAll<HTMLInputElement>('input[type="date"]').forEach((input) => {
+    const now = new Date();
+    input.min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  });
+
   fillCampaign(form);
   form.noValidate = true;
   form.addEventListener('input', (e) => {
@@ -96,15 +118,11 @@ function setUp(form: HTMLFormElement) {
     button.disabled = true;
     button.textContent = form.dataset.sending ?? '';
 
-    // Netlify Forms siempre guarda el envío; el CRM es un paso adicional.
-    const [stored, crm] = await Promise.all([
-      sendToNetlify(form),
-      form.dataset.crm === 'true' ? sendToCrm(form) : { saved: false },
-    ]);
+    const ok = form.dataset.crm === 'first' ? await sendCrmFirst(form) : await sendBoth(form);
 
     button.disabled = false;
     button.textContent = label;
-    if (stored || crm.saved) {
+    if (ok) {
       form.hidden = true;
       success.hidden = false;
       success.focus();

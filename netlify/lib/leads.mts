@@ -4,6 +4,7 @@ import type { SendMail } from './mail.mts';
 import { site } from '../../src/config/site.ts';
 import { getDict, type Lang } from '../../src/i18n/index.ts';
 import { joinQuestions, JOIN_FIELDS as J, MULTI_SEPARATOR } from '../../src/data/join.ts';
+import { APPOINTMENT_FIELDS as A } from '../../src/data/appointment.ts';
 import { VALUATION_FIELDS as V } from '../../src/data/valuation.ts';
 
 export interface Deps {
@@ -42,7 +43,8 @@ export async function handleLead(form: Form, deps: Deps): Promise<Result> {
   // Trampa anti-spam: responde como si todo fuera bien, sin guardar nada.
   if (read(form, 'bot-field')) return { status: 200, body: { saved: true, notified: true } };
   const type = read(form, 'form-name');
-  const handler = type === 'agent-application' ? handleApplication : type === 'home-valuation' ? handleValuation : null;
+  const handlers = { 'agent-application': handleApplication, 'home-valuation': handleValuation, 'appointment-request': handleAppointment };
+  const handler = Object.hasOwn(handlers, type) ? handlers[type as keyof typeof handlers] : null;
   if (!handler) return bad('unknown form');
   try {
     return await handler(form, deps);
@@ -88,6 +90,45 @@ async function handleValuation(form: Form, deps: Deps): Promise<Result> {
   });
   // El aviso por correo de este formulario lo envía Netlify Forms.
   return { status: 200, body: { saved: true, notified: false } };
+}
+
+async function handleAppointment(form: Form, deps: Deps): Promise<Result> {
+  const get = (key: keyof typeof A, max?: number) => read(form, A[key], max);
+  const date = get('date');
+  const time = get('time');
+  const day = new Date(`${date}T12:00:00Z`);
+  if (
+    !get('name') || !isEmail(get('email')) || !isPhone(get('phone')) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(day.getTime()) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)
+  ) return bad('invalid fields');
+  if (!deps.apiKey) throw new Error('FUB_API_KEY missing');
+
+  const [hour, minute] = time.split(':');
+  const when = `${day.toLocaleDateString('en-US', { timeZone: 'UTC', dateStyle: 'full' })}, ${Number(hour) % 12 || 12}:${minute} ${Number(hour) < 12 ? 'AM' : 'PM'}`;
+  const summary = [
+    `Preferred Date and Time: ${when}`,
+    `Full Name: ${get('name')}`,
+    `Email Address: ${get('email')}`,
+    `Phone Number: ${get('phone')}`,
+    `Message: ${get('message', 2000) || 'Not provided'}`,
+    `Language: ${read(form, 'Language')}`,
+    ...(read(form, 'Campaign') ? [`Campaign: ${read(form, 'Campaign', 500)}`] : []),
+  ].join('\n');
+
+  await createFub(deps.apiKey, deps.fetcher).sendEvent({
+    source: 'Website - Appointment Request',
+    system: 'ThePalmBeachBrokerWebsite',
+    type: 'General Inquiry',
+    message: `Appointment request\n${summary}`,
+    person: { ...splitName(get('name')), emails: [{ value: get('email') }], phones: [{ value: get('phone') }] },
+  });
+  const notified = await trySend(deps.sendMail, {
+    to: deps.notifyEmail,
+    replyTo: get('email'),
+    subject: `Appointment request: ${get('name')}`,
+    text: `${summary}\n\nThis request was also saved in Follow Up Boss.`,
+  });
+  return { status: 200, body: { saved: true, notified } };
 }
 
 export function recruitmentTags(license: string, experience: string, commitment: string): string[] {
@@ -211,7 +252,7 @@ export function thankYouEmail(firstName: string, lang: Lang) {
     text: [
       safe ? t.greeting.replace('{firstName}', firstName) : t.greetingNoName,
       ...t.body,
-      `${t.closing}\n${site.ownerName}\n${site.ownerShortTitle[lang]}\n${site.companyDisplay}`,
+      `${t.closing}\n${site.ownerName}\n${site.ownerTitle[lang]}\n${site.companyDisplay}`,
     ].join('\n\n'),
   };
 }

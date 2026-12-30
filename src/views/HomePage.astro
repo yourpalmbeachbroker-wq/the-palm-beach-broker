@@ -12,6 +12,7 @@ import HomeValuation from '../components/home/HomeValuation.astro';
 import Partners from '../components/home/Partners.astro';
 import Testimonials from '../components/home/Testimonials.astro';
 import CtaBand from '../components/home/CtaBand.astro';
+import Appointment from '../components/home/Appointment.astro';
 import Contact from '../components/home/Contact.astro';
 import { getDict, type Lang } from '../i18n';
 import { link } from '../i18n/paths';
@@ -34,6 +35,7 @@ const t = getDict(lang);
     <CtaBand {...t.startCta} href={link(lang, '/start')} />
     <CtaBand dark eyebrow={t.join.homeEyebrow} title={t.join.title} text={t.join.subtitle} button={t.join.title} href={link(lang, '/join', '#apply')} />
     <Contact lang={lang} />
+    <Appointment lang={lang} />
   </main>
   <Footer lang={lang} path="/" />
   <WhatsAppButton lang={lang} />

@@ -1,0 +1,51 @@
+---
+import Field from '../Field.astro';
+import FormMeta from '../FormMeta.astro';
+import FormFooter from '../FormFooter.astro';
+import { getDict, type Lang } from '../../i18n';
+import { link } from '../../i18n/paths';
+import { APPOINTMENT_FIELDS as F } from '../../data/appointment';
+const { lang } = Astro.props as { lang: Lang };
+const { appointment: t, common } = getDict(lang);
+const form = 'appointment-request';
+---
+
+<section id="appointment" class="scroll-target marble-values py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h2 class="font-serif text-4xl lg:text-5xl text-white font-light uppercase mb-5">{t.title}</h2>
+      <p class="font-sans text-white/85 leading-relaxed max-w-2xl mx-auto">{t.subtitle}</p>
+      <div class="w-16 h-px bg-gold mx-auto mt-6"></div>
+    </div>
+
+    <div class="bg-white/10 border border-white/20 p-6 sm:p-10">
+      <form
+        name={form}
+        method="POST"
+        action={link(lang, '/success')}
+        {...{ 'data-netlify': 'true', 'netlify-honeypot': 'bot-field' }}
+        data-enhanced
+        data-crm="first"
+        data-success="appointment-success"
+        data-sending={common.sending}
+        data-error-required={common.errorRequired}
+        data-error-email={common.errorEmail}
+        data-error-phone={common.errorPhone}
+        data-error-date={common.errorDate}
+        class="space-y-5"
+      >
+        <FormMeta name={form} lang={lang} />
+        <Field form={form} name={F.name} label={t.name} autocomplete="name" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <Field form={form} name={F.email} label={t.email} type="email" autocomplete="email" />
+          <Field form={form} name={F.phone} label={t.phone} type="tel" autocomplete="tel" />
+          <Field form={form} name={F.date} label={t.date} type="date" />
+          <Field form={form} name={F.time} label={t.time} type="time" />
+        </div>
+        <Field form={form} name={F.message} label={t.message} type="textarea" required={false} optionalLabel={common.optional} />
+        <FormFooter lang={lang} submit={t.submit} />
+      </form>
+      <p id="appointment-success" hidden tabindex="-1" role="status" class="font-serif text-2xl text-white text-center leading-relaxed py-8 focus:outline-none">{t.success}</p>
+    </div>
+  </div>
+</section>

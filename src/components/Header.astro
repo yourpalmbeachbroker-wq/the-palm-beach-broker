@@ -20,7 +20,7 @@ const items = navItems.map((item) => ({
   href: link(lang, item.path, ('query' in item ? item.query : '') + ('hash' in item ? item.hash : '')),
   button: 'button' in item,
 }));
-const presentation = `${site.ownerName} | ${site.ownerShortTitle[lang]}`;
+const presentation = `${site.ownerName} | ${site.ownerTitle[lang]}`;
 const solidClasses = 'bg-forest-dark/95 backdrop-blur-md shadow-lg';
 ---
 

@@ -1,6 +1,6 @@
 import en from './en.json';
 import es from './es.json';
-import { site, legalEntityText, type Lang } from '../config/site';
+import { site, type Lang } from '../config/site';
 
 export type { Lang };
 export type Dict = typeof en;
@@ -11,10 +11,9 @@ function fill(dict: unknown, lang: Lang): Dict {
   const vars: Record<string, string> = {
     company: site.companyName,
     companyDisplay: site.companyDisplay,
-    entity: legalEntityText,
+    entity: site.legalEntity,
     owner: site.ownerName,
     ownerTitle: site.ownerTitle[lang],
-    ownerShortTitle: site.ownerShortTitle[lang],
   };
   const text = JSON.stringify(dict).replace(/\{(\w+)\}/g, (match, key) =>
     key in vars ? JSON.stringify(vars[key]).slice(1, -1) : match,
