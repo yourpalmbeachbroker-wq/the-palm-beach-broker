@@ -1,0 +1,228 @@
+---
+// /start - Cuestionario de compradores y vendedores. Se envía a Netlify Forms ("questionnaire").
+// Netlify reenvía esos envíos a Follow Up Boss por correo (Forms > Submission notifications).
+import '../styles/questionnaire.css';
+import Layout from '../layouts/Layout.astro';
+import QuestionnaireBar from '../components/QuestionnaireBar.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { getDict, type Lang } from '../i18n';
+import { link } from '../i18n/paths';
+import { startSteps } from '../data/start';
+
+const { lang } = Astro.props as { lang: Lang };
+const { start: t, meta, common } = getDict(lang);
+type Text = { title: string; options?: string[]; label?: string; placeholder?: string };
+const FUB_LEAD_EMAIL = 'thepalmbeachbroker@followupboss.me';
+const big = "font-family:'Cormorant Garamond',serif;font-size:26px;";
+---
+
+<Layout lang={lang} title={meta.startTitle} description={meta.startDescription} path="/start">
+  <div class="q">
+    <QuestionnaireBar lang={lang} path="/start" />
+
+    <main class="wrap">
+      <div class="progress"><span id="bar"></span></div>
+
+      <form id="qForm" name="questionnaire" method="POST" action={link(lang, '/success')} data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="questionnaire" />
+        <input type="hidden" name="Language" value={lang === 'es' ? 'Spanish' : 'English'} />
+        <input type="hidden" name="_cc" value={FUB_LEAD_EMAIL} />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <section class="step active" data-step="0">
+          <div class="pill">{t.step1}</div>
+          <h1 set:html={t.titleHtml} />
+          <p class="sub">{t.intro}</p>
+          <div class="choice-grid">
+            <button type="button" class="choice" data-role="buyer">
+              <span class="label-sm">{t.iWant}</span>
+              <strong style={big}>{t.buy}</strong>
+            </button>
+            <button type="button" class="choice" data-role="seller">
+              <span class="label-sm">{t.iWant}</span>
+              <strong style={big}>{t.sell}</strong>
+            </button>
+          </div>
+          <input type="hidden" name="Lead Type" id="leadType" />
+        </section>
+
+        {startSteps.map((step) => {
+          const text = t.steps[step.key as keyof typeof t.steps] as Text;
+          const notes = 'notes' in step ? step.notes : undefined;
+          return (
+            <section class="step" data-step={step.key} data-role={step.role}>
+              <div class="pill">{t[step.role as 'buyer' | 'seller']}</div>
+              <h2>{text.title}</h2>
+              {step.kind === 'options' && (
+                <>
+                  <div class="choice-grid">
+                    {step.values!.map((value, i) => (
+                      <button type="button" class="choice opt" data-field={step.field} data-value={value}>{text.options![i]}</button>
+                    ))}
+                  </div>
+                  <input type="hidden" name={step.field} />
+                </>
+              )}
+              {step.kind !== 'options' && (
+                <label class="field">
+                  <span>{text.label}</span>
+                  {step.kind === 'textarea'
+                    ? <textarea name={step.field} placeholder={text.placeholder}></textarea>
+                    : <input type="text" name={step.field} placeholder={text.placeholder} />}
+                </label>
+              )}
+              {notes && (
+                <label class="field" style="margin-top:14px;">
+                  <span>{text.label}</span>
+                  <textarea name={notes} placeholder={text.placeholder}></textarea>
+                </label>
+              )}
+            </section>
+          );
+        })}
+
+        <section class="step" data-step="contact">
+          <div class="pill">{t.almost}</div>
+          <h2>{t.reachTitle}</h2>
+          <p class="sub">{t.reachText}</p>
+          <div class="row">
+            <label class="field"><span>{t.firstName}</span><input type="text" name="First Name" required /></label>
+            <label class="field"><span>{t.lastName}</span><input type="text" name="Last Name" required /></label>
+          </div>
+          <label class="field"><span>{t.email}</span><input type="email" name="Email" required /></label>
+          <label class="field"><span>{t.phone}</span><input type="tel" name="Phone" required placeholder="(555) 555-5555" /></label>
+          <p class="footer-note">
+            {t.consent} {t.seeOur} <a href={link(lang, '/privacy-policy')}>{common.privacyPolicy}</a>.
+          </p>
+        </section>
+
+        <div class="nav">
+          <button type="button" class="btn btn-ghost" id="backBtn" style="visibility:hidden;">&larr; {t.back}</button>
+          <button type="button" class="btn btn-primary" id="nextBtn" disabled>{t.continue} &rarr;</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn" style="display:none;">{t.submit}</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <WhatsAppButton lang={lang} />
+
+  <script is:inline>
+    (function () {
+      const form = document.getElementById('qForm');
+      const bar = document.getElementById('bar');
+      const backBtn = document.getElementById('backBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submitBtn = document.getElementById('submitBtn');
+      const leadTypeInput = document.getElementById('leadType');
+
+      const buyerOrder = ['0','b1','b2','b3','b4','b5','b6','b7','b8','contact'];
+      const sellerOrder = ['0','s1','s2','s3','s4','s5','s6','s7','s8','s9','contact'];
+      let order = ['0'];
+      let idx = 0;
+      let role = null;
+
+      function getStepEl(key) {
+        return form.querySelector('.step[data-step="' + key + '"]');
+      }
+
+      function show(key) {
+        form.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        getStepEl(key).classList.add('active');
+        // progress
+        const pct = Math.round((idx / (order.length - 1)) * 100);
+        bar.style.width = pct + '%';
+        // back btn
+        backBtn.style.visibility = idx === 0 ? 'hidden' : 'visible';
+        // submit on last step
+        const isLast = key === 'contact';
+        submitBtn.style.display = isLast ? 'inline-block' : 'none';
+        nextBtn.style.display = isLast ? 'none' : 'inline-block';
+        validateStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function validateStep() {
+        const key = order[idx];
+        const step = getStepEl(key);
+        let ok = true;
+        // Step 0: must have a role
+        if (key === '0') { ok = !!role; }
+        // Steps with options: hidden input must have value
+        const optBtns = step.querySelectorAll('.choice.opt');
+        if (optBtns.length) {
+          const fieldName = optBtns[0].dataset.field;
+          const hidden = step.querySelector('input[type="hidden"][name="' + fieldName + '"]');
+          ok = ok && hidden && hidden.value !== '';
+        }
+        // Steps with text input: must be filled (except the Liens Notes optional textarea)
+        const textInputs = step.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea');
+        textInputs.forEach(inp => {
+          if (inp.name === 'Liens Notes') return;
+          if (inp.required || inp.closest('.step').dataset.step !== 'contact') {
+            if (!inp.value.trim()) ok = false;
+          }
+        });
+        // Contact step: email + phone basic check
+        if (key === 'contact') {
+          const email = step.querySelector('input[name="Email"]').value.trim();
+          const phone = step.querySelector('input[name="Phone"]').value.trim();
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) ok = false;
+          if (phone.replace(/\D/g,'').length < 7) ok = false;
+        }
+        nextBtn.disabled = !ok;
+        submitBtn.disabled = !ok;
+      }
+
+      // Click handlers for option buttons
+      form.addEventListener('click', (e) => {
+        const btn = e.target.closest('.choice');
+        if (!btn) return;
+        // Role selection on step 0
+        if (btn.dataset.role) {
+          role = btn.dataset.role;
+          leadTypeInput.value = role === 'buyer' ? 'Buyer' : 'Seller';
+          form.querySelectorAll('[data-step="0"] .choice').forEach(c => c.classList.remove('selected'));
+          btn.classList.add('selected');
+          order = role === 'buyer' ? buyerOrder.slice() : sellerOrder.slice();
+          validateStep();
+          return;
+        }
+        // Option buttons
+        if (btn.classList.contains('opt')) {
+          const field = btn.dataset.field;
+          const val = btn.dataset.value;
+          const step = btn.closest('.step');
+          step.querySelectorAll('.choice.opt[data-field="' + field + '"]').forEach(c => c.classList.remove('selected'));
+          btn.classList.add('selected');
+          const hidden = step.querySelector('input[type="hidden"][name="' + field + '"]');
+          if (hidden) hidden.value = val;
+          validateStep();
+          // auto-advance for single-choice steps (small delay for UX)
+          setTimeout(() => { if (!nextBtn.disabled) goNext(); }, 220);
+        }
+      });
+
+      // Validate on input
+      form.addEventListener('input', validateStep);
+
+      function goNext() {
+        if (idx < order.length - 1) { idx++; show(order[idx]); }
+      }
+      function goBack() {
+        if (idx > 0) { idx--; show(order[idx]); }
+      }
+      nextBtn.addEventListener('click', goNext);
+      backBtn.addEventListener('click', goBack);
+
+      // init
+      show(order[idx]);
+
+      // Enlaces "Buy" y "Sell" del sitio: /start?type=buyer o ?type=seller abre directamente ese camino.
+      const type = new URLSearchParams(location.search).get('type');
+      if (type === 'buyer' || type === 'seller') {
+        form.querySelector('[data-step="0"] .choice[data-role="' + type + '"]').click();
+        goNext();
+      }
+    })();
+  </script>
+</Layout>
