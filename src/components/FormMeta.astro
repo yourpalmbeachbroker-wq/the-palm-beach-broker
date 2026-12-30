@@ -1,0 +1,12 @@
+---
+// Campos ocultos comunes: nombre del formulario, trampa anti-spam, idioma y campaña.
+interface Props { name: string; lang: 'en' | 'es' }
+const { name, lang } = Astro.props;
+---
+
+<input type="hidden" name="form-name" value={name} />
+<input type="hidden" name="Language" value={lang === 'es' ? 'Spanish' : 'English'} />
+<input type="hidden" name="Campaign" value="" />
+<div class="hp" aria-hidden="true">
+  <label>Leave this field empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
+</div>

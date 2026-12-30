@@ -1,0 +1,38 @@
+---
+// Campo de formulario con etiqueta, error accesible y estilo del sitio (fondo oscuro).
+interface Props {
+  form: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'number' | 'select' | 'textarea';
+  required?: boolean;
+  optionalLabel?: string;
+  /** Para select: el valor se envía en inglés y la etiqueta se muestra en el idioma actual. */
+  options?: { value: string; label: string }[];
+  selectLabel?: string;
+  selected?: string;
+  autocomplete?: string;
+  attrs?: Record<string, string | number>;
+}
+const { form, name, label, type = 'text', required = true, optionalLabel, options = [], selectLabel, selected, autocomplete, attrs = {} } = Astro.props;
+const id = `${form}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const base = 'w-full border border-white/40 text-white px-4 py-3 font-sans text-sm focus:outline-none focus:border-gold transition-colors';
+const shared = { id, name, required, autocomplete, 'data-validate': '', 'aria-describedby': `${id}-error`, ...attrs };
+---
+
+<div>
+  <label for={id} class="block font-sans text-xs tracking-widest uppercase text-white/80 mb-2">
+    {label}{optionalLabel && <span class="normal-case tracking-normal text-white/60"> ({optionalLabel})</span>}
+  </label>
+  {type === 'select' ? (
+    <select {...shared} class={`${base} bg-black/40`}>
+      {selectLabel && <option value="">{selectLabel}</option>}
+      {options.map((o) => <option value={o.value} selected={o.value === selected}>{o.label}</option>)}
+    </select>
+  ) : type === 'textarea' ? (
+    <textarea {...shared} rows="4" class={`${base} bg-white/10 resize-none`}></textarea>
+  ) : (
+    <input {...shared} type={type} class={`${base} bg-white/10`} />
+  )}
+  <p id={`${id}-error`} class="field-error" role="alert" hidden></p>
+</div>
