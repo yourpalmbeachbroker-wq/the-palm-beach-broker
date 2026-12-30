@@ -37,4 +37,6 @@ Fuentes: [reallyo.com](https://www.reallyo.com/blog/idx-website-cost), [peregrin
 - [ ] Retirar o mantener los enlaces a Zillow, Realtor.com y Redfin
 
 ## Al integrarlo
+El buscador del Home y los botones de Comunidades abren `/search?q=texto`: pasar ese valor a la búsqueda del proveedor.
+
 Reemplazar el contenido de `#idx-search`, conectar "Save Property" y "Create a Property Alert" a las funciones del proveedor, y probar en móvil y en `/es/search`.
