@@ -1,15 +1,19 @@
 # Configuración, pruebas y publicación
 
+## Estado (30 de diciembre de 2026)
+Código terminado en la rama `nuevo-sitio`, salvo el logo original. Compila, pasan las pruebas y no quedan valores `TODO_CONFIRMAR`. Revisado en móvil y computadora, en inglés y español, con servicios simulados. Falta subir la rama, abrir el pull request y probar en la vista previa.
+
 ## Pendientes
 **Necesarios antes de publicar**
 - [ ] Limitar el aviso de Netlify a `followupboss.me` y agregar el de Gmail (ver "Avisos de Netlify").
+- [ ] Subir `nuevo-sitio` a GitHub y abrir el pull request hacia `main`, sin fusionarlo.
 - [ ] Crear `SMTP_USER` y `SMTP_PASS` en Netlify (ver "Variables de entorno").
-- [ ] Abrir la vista previa y probar los formularios con Follow Up Boss y correos reales (ver "Vista previa").
+- [ ] Abrir la vista previa y probar los formularios con Follow Up Boss y correos reales, con datos propios que después se borran (ver "Vista previa").
 - [ ] Preparar Follow Up Boss para candidatos (ver "En Follow Up Boss").
 - [ ] Revisar las traducciones listadas en `_revisionHumana`, al inicio de `src/i18n/es.json`.
 
 **Esperan algo de Dani**
-- [ ] **Logo original** (PNG o SVG). El sitio usa todavía la captura JPEG de WhatsApp. Al recibirlo: cambiar `site.logo`, y regenerar `public/favicon-512.png` y las imágenes de `public/og/`.
+- [ ] **Logo original**: SVG, o PNG de al menos 1500 px de ancho con fondo transparente. No usar `Logos (7).png`, que es el de mayo. El sitio usa todavía la captura JPEG de WhatsApp. Al recibirlo: cambiar `site.logo` (encabezado y footer), agregarlo a la intro (`Splash.astro`, hoy solo texto), y regenerar `public/favicon-512.png` y las imágenes de `public/og/`.
 - [ ] **Beneficios de /join**: ocultos. Para mostrarlos, `showBenefits: true` en `src/config/site.ts`.
 - [ ] Tipos de propiedad, plazos de venta e idiomas: se quedan como están salvo que Dani diga otra cosa.
 
