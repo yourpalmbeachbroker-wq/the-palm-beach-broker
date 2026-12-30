@@ -1,0 +1,28 @@
+---
+import { getDict, type Lang } from '../../i18n';
+import type { Sale } from '../../data/sales';
+interface Props { sale: Sale; lang: Lang }
+const { sale, lang } = Astro.props;
+const t = getDict(lang).properties;
+const details = [`${sale.beds} ${t.bed}`, `${sale.baths} ${t.bath}`, t.types[sale.type]].join(' • ');
+---
+
+<article class="group relative bg-emerald-800/90 border border-gold/70 flex flex-col overflow-hidden">
+  {sale.featuredNew && <div class="just-sold-banner sale-badge-hidden" aria-hidden="true">{t.recentlySold}</div>}
+  <div class="relative overflow-hidden">
+    <img src={sale.image} alt={`${sale.address}, ${sale.city}`} class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+    <span class="absolute top-4 left-4 bg-emerald-800 text-[10px] tracking-[0.2em] uppercase px-3 py-1 text-white">{t.sold}</span>
+    <span class="absolute top-4 right-4 bg-gold text-[10px] tracking-[0.15em] uppercase px-3 py-1 text-black">{t[sale.role]}</span>
+  </div>
+  <div class="flex-1 p-6 space-y-3">
+    <p class="font-sans text-[11px] tracking-[0.25em] uppercase text-gold">{sale.city}</p>
+    <h3 class="font-serif text-lg text-white">{sale.address}</h3>
+    <p class="font-sans text-sm text-white/80">{details}</p>
+    <p class="font-sans text-sm text-white/90">{sale.price ? `${t.soldFor} ${sale.price}` : t.recentlySold}</p>
+  </div>
+  <div class="px-6 pb-6 mt-auto">
+    <a href={sale.zillowUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t.details}: ${sale.address}`} class="inline-flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-gold hover:text-white">
+      {t.details} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>

@@ -1,0 +1,48 @@
+---
+import { getDict, type Lang } from '../../i18n';
+import { link } from '../../i18n/paths';
+import { site } from '../../config/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = getDict(lang);
+const slides = [
+  'photo-1613490493576-7fde63acd811',
+  'photo-1512917774080-9991f1c4c750',
+  'photo-1560448204-e02f11c3d0e2',
+  'photo-1507089947368-19c1da9775ae',
+  'photo-1582268611958-ebfd161ef9cf',
+];
+const btn = 'w-full sm:w-auto font-sans font-semibold text-xs tracking-widest uppercase py-4 px-8 transition-all duration-300 border';
+---
+
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-forest-dark">
+  <div class="hero-slideshow absolute inset-0">
+    {slides.map((id, i) => (
+      <div class:list={['hero-slide', i === 0 && 'active']} style={`background-image: url('https://images.unsplash.com/${id}?w=1920&q=80'); background-size: cover; background-position: center;`}></div>
+    ))}
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/65"></div>
+
+  <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 w-full max-w-6xl mx-auto pt-28 pb-16">
+    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl text-white font-light leading-tight mb-4 uppercase tracking-widest">{site.companyName}</h1>
+    <p class="mt-2 font-sans text-gold tracking-[0.25em] sm:tracking-[0.4em] uppercase text-lg sm:text-2xl md:text-3xl font-semibold max-w-4xl mx-auto mb-8 drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)]">{t.common.tagline}</p>
+    <p class="font-serif text-2xl sm:text-3xl text-white mb-2 drop-shadow-[0_3px_10px_rgba(0,0,0,0.9)]">{t.hero.line1}</p>
+    <p class="font-sans text-sm sm:text-base text-white mb-10 drop-shadow-[0_3px_10px_rgba(0,0,0,0.9)]">{t.hero.line2}</p>
+    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+      <a href={link(lang, '/start', '?type=buyer')} class={`${btn} bg-gold text-forest-dark border-gold hover:bg-white`}>{t.hero.buy}</a>
+      <a href={link(lang, '/start', '?type=seller')} class={`${btn} bg-gold text-forest-dark border-gold hover:bg-white`}>{t.hero.sell}</a>
+      <a href="#home-value" class={`${btn} bg-black/30 text-white border-white/70 hover:bg-white hover:text-forest-dark`}>{t.hero.value}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.hero-slide');
+  let current = 0;
+  if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 5000);
+  }
+</script>

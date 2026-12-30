@@ -1,0 +1,36 @@
+---
+import { getDict, type Lang } from '../../i18n';
+import { site } from '../../config/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = getDict(lang);
+---
+
+<div id="splash">
+  <p class="sp-title">{site.companyName}</p>
+  <p class="sp-tag">{t.common.tagline}</p>
+  <div class="sp-divider"></div>
+  <div class="sp-btns">
+    <a href="#properties" class="sp-btn sp-btn-a">{t.splash.browse}</a>
+    <a href="#contact" class="sp-btn sp-btn-b">{t.splash.touch}</a>
+  </div>
+  <button type="button" class="sp-skip">{t.splash.skip}</button>
+</div>
+
+<script is:inline>
+  // La intro se muestra una vez por visita y nunca tapa un enlace directo a una sección.
+  (function () {
+    var splash = document.getElementById('splash');
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem('pbb-intro') === '1';
+      sessionStorage.setItem('pbb-intro', '1');
+    } catch (e) {}
+    if (seen || location.hash) { splash.remove(); return; }
+    function hide() {
+      splash.classList.add('gone');
+      setTimeout(function () { splash.remove(); }, 800);
+    }
+    splash.querySelectorAll('a, button').forEach(function (el) { el.addEventListener('click', hide); });
+    setTimeout(hide, 6000);
+  })();
+</script>
