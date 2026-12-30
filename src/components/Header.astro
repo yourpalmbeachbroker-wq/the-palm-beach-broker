@@ -21,7 +21,7 @@ const items = navItems.map((item) => ({
   button: 'button' in item,
 }));
 const presentation = `${site.ownerName} | ${site.ownerShortTitle[lang]}`;
-const solidClasses = 'bg-forest/95 backdrop-blur-md shadow-lg';
+const solidClasses = 'bg-forest-dark/95 backdrop-blur-md shadow-lg';
 ---
 
 <nav class:list={['fixed top-0 left-0 right-0 z-50 transition-all duration-500', solid && solidClasses]} id="main-nav" data-solid={solid ? 'true' : undefined}>
@@ -110,7 +110,7 @@ const solidClasses = 'bg-forest/95 backdrop-blur-md shadow-lg';
 
   if (!nav.dataset.solid) {
     const onScroll = () => {
-      ['bg-forest/95', 'backdrop-blur-md', 'shadow-lg'].forEach((c) => nav.classList.toggle(c, window.scrollY > 50));
+      ['bg-forest-dark/95', 'backdrop-blur-md', 'shadow-lg'].forEach((c) => nav.classList.toggle(c, window.scrollY > 50));
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
