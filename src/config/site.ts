@@ -27,8 +27,8 @@ export const site = {
   address: '3038 S Jog Road, Greenacres, FL 33467',
   addressConfirmed: true,
 
-  // Sección "What We Offer" de /join. Pendiente de la decisión de Dani: true la muestra.
-  showBenefits: false,
+  // Sección "What We Offer" de /join. Aprobada por Dani; false la oculta.
+  showBenefits: true,
 
   instagram: 'https://www.instagram.com/yourpalmbeachbroker/',
 
