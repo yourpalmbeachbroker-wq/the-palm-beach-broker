@@ -10,6 +10,8 @@
     "privacyDescription": "How {companyDisplay} collects, uses and protects your information.",
     "joinTitle": "Join Our Brokerage | {companyDisplay}",
     "joinDescription": "Your Growth. Your Business. Our Support. Apply to join {companyDisplay} in Palm Beach County, Florida.",
+    "communitiesTitle": "Communities in Palm Beach County | {companyDisplay}",
+    "communitiesDescription": "Communities in Palm Beach County, Florida, where {owner} has represented home buyers.",
     "searchTitle": "Search Homes for Sale | {companyDisplay}",
     "searchDescription": "Discover Your Next Home in South Florida."
   },
@@ -17,9 +19,12 @@
     "home": "Home",
     "buy": "Buy",
     "sell": "Sell",
+    "communities": "Communities",
+    "about": "About Dani",
+    "contact": "Contact Dani",
     "homeValue": "Home Value",
-    "about": "About",
-    "contact": "Contact",
+    "search": "Search Homes",
+    "join": "Join Our Brokerage",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "language": "Language"
@@ -45,11 +50,25 @@
     "skip": "Skip Intro"
   },
   "hero": {
+    "eyebrow": "Palm Beach County, Florida",
+    "title": "Find your place in Palm Beach.",
+    "placeholder": "City, ZIP code or neighborhood",
+    "search": "Search Homes",
     "line1": "Local Expertise.",
     "line2": "Serving buyers and sellers throughout Palm Beach County",
     "buy": "Buy a Home",
     "sell": "Sell a Home",
     "value": "Get My Home Value"
+  },
+  "communities": {
+    "featured": "Featured Communities",
+    "all": "View All Communities",
+    "title": "Communities",
+    "intro": "Communities in Palm Beach County where Danieyis has represented home buyers.",
+    "photoAlt": "Home sold in {name}, Florida",
+    "sold": "Homes sold here",
+    "search": "Search Homes",
+    "pending": "community description, to be written by Dani."
   },
   "values": {
     "eyebrow": "Our Values",
@@ -153,6 +172,7 @@
     "submit": "Send Message",
     "success": "Your information has been received. Danieyis will personally review your details and reach out to you shortly.",
     "topics": {
+      "homes": "I'm looking for homes in: ",
       "showing": "I would like to schedule a showing. Property address or link: ",
       "info": "I would like more information about this property. Address or link: ",
       "alert": "I would like to receive alerts for new properties. Cities, price range, bedrooms and bathrooms: "
@@ -173,7 +193,6 @@
   "footer": {
     "tagline": "Real Estate With Integrity.",
     "serving": "Serving Palm Beach County",
-    "join": "Join Our Brokerage",
     "rights": "All rights reserved."
   },
   "start": {
@@ -234,6 +253,8 @@
       "info": "Request Information",
       "alert": "Create a Property Alert"
     },
+    "lookingIn": "You're looking for homes in:",
+    "askDani": "Ask Dani About This Area",
     "soonTitle": "Our home search is coming soon",
     "soonText": "Soon you'll be able to search by city or zip code, filter by price, bedrooms, bathrooms and property type, and save your favorites here. In the meantime, tell us what you're looking for or browse these platforms.",
     "saveSoon": "Saving favorites will be available when our home search launches. For now, send us the property and we'll follow up with you."

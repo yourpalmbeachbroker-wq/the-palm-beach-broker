@@ -88,9 +88,10 @@ const outline = `${btn} border-white/60 text-white hover:border-gold hover:text-
 <script is:inline define:vars={{ topics: t.topics }}>
   // Los botones de /search llegan con ?topic=... y dejan el mensaje empezado.
   (function () {
-    var topic = new URLSearchParams(location.search).get('topic');
+    var params = new URLSearchParams(location.search);
+    var topic = params.get('topic');
     if (!topic || !Object.prototype.hasOwnProperty.call(topics, topic)) return;
     document.getElementById('contact-interest').value = 'Buying';
-    document.getElementById('contact-message').value = topics[topic];
+    document.getElementById('contact-message').value = topics[topic] + (topic === 'homes' ? (params.get('q') || '').slice(0, 80) : '');
   })();
 </script>

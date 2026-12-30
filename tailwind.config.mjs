@@ -9,6 +9,7 @@ export default {
         gold: '#C9A84C',
         'gold-light': '#e0be7a',
         cream: '#F5F0E8',
+        logo: '#FCFAED', // fondo del logo: encabezado, footer y secciones claras
         'warm-gray': '#8A8178',
         'warm-gray-light': '#b5ada6',
       },

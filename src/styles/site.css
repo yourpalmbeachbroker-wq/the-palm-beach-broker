@@ -142,15 +142,6 @@ html { scroll-behavior: smooth; }
 
 .wa-btn:hover .wa-tip { opacity: 1; }
 
-.hero-slideshow { position: absolute; inset: 0; }
-.hero-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1.5s ease-in-out;
-}
-.hero-slide.active { opacity: 1; }
-
 @keyframes scroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -335,7 +326,13 @@ html { scroll-behavior: smooth; }
 /* Contraste: texto oscuro sobre dorado */
 .sp-btn-a { color: #11231d; }
 
-.scroll-target { scroll-margin-top: 4rem; }
+.scroll-target { scroll-margin-top: 5rem; }
+@media (min-width: 1024px) { .scroll-target { scroll-margin-top: 6rem; } }
+
+/* Oscurece la foto del hero hacia la izquierda, donde va el texto */
+.hero-shade { background: linear-gradient(90deg, rgba(8,20,15,0.82) 0%, rgba(8,20,15,0.62) 40%, rgba(8,20,15,0.12) 80%, rgba(8,20,15,0) 100%); }
+@media (max-width: 1365px) { .hero-shade { background: linear-gradient(90deg, rgba(8,20,15,0.82) 0%, rgba(8,20,15,0.66) 60%, rgba(8,20,15,0.2) 100%); } }
+@media (max-width: 1023px) { .hero-shade { background: linear-gradient(90deg, rgba(8,20,15,0.78) 0%, rgba(8,20,15,0.6) 65%, rgba(8,20,15,0.42) 100%); } }
 
 select option { color: #111; background: #fff; }
 
@@ -344,6 +341,7 @@ select option { color: #111; background: #fff; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 :focus-visible { outline: 2px solid #c9a84c; outline-offset: 3px; }
+.on-cream :focus-visible { outline-color: #2D4A3E; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

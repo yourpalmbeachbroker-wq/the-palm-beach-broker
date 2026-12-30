@@ -2,20 +2,17 @@
 // Barra superior sencilla para /start y /success.
 import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
-import { site } from '../config/site';
 import { link } from '../i18n/paths';
 import type { Lang } from '../i18n';
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 ---
 
-<header class="q-bar">
-  <a href={link(lang, '/')} class="q-brand"><Logo class="w-[83px] h-[48px]" /><span>{site.companyName}</span></a>
+<header class="q-bar on-cream">
+  <a href={link(lang, '/')}><Logo class="h-[56px]" /></a>
   <LangSwitch lang={lang} path={path} />
 </header>
 
 <style>
-  .q-bar { width: 100%; background: #080808; border-bottom: 1px solid #c9a84c; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .q-brand { display: flex; align-items: center; gap: 16px; color: #c9a84c; text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 20px; letter-spacing: .14em; text-align: left; }
-  @media (max-width: 640px) { .q-brand span { display: none; } }
+  .q-bar { width: 100%; background: #FCFAED; border-bottom: 1px solid #c9a84c; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 </style>

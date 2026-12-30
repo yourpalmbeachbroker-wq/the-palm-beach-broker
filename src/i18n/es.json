@@ -8,6 +8,7 @@
     "about.bio": "Biografía en primera persona: Danieyis debe confirmar que suena como ella.",
     "common.tagline": "Traducción del eslogan: confirmar si se traduce o se deja en inglés.",
     "email": "Correo firmado por Danieyis.",
+    "hero": "Titular y buscador del Home.",
     "join.questions.q3": "'Brokerage' se tradujo como 'compañía de bienes raíces'.",
     "start.steps.s5": "'Liens' se tradujo como 'gravámenes'."
   },
@@ -22,6 +23,8 @@
     "privacyDescription": "Cómo {companyDisplay} recopila, usa y protege tu información.",
     "joinTitle": "Únete a nuestra compañía | {companyDisplay}",
     "joinDescription": "Tu crecimiento. Tu negocio. Nuestro apoyo. Solicita unirte a {companyDisplay} en el condado de Palm Beach, Florida.",
+    "communitiesTitle": "Comunidades del condado de Palm Beach | {companyDisplay}",
+    "communitiesDescription": "Comunidades del condado de Palm Beach, Florida, donde {owner} ha representado a compradores.",
     "searchTitle": "Buscar casas en venta | {companyDisplay}",
     "searchDescription": "Descubre tu próximo hogar en el sur de Florida."
   },
@@ -29,9 +32,12 @@
     "home": "Inicio",
     "buy": "Comprar",
     "sell": "Vender",
+    "communities": "Comunidades",
+    "about": "Sobre Dani",
+    "contact": "Contacta a Dani",
     "homeValue": "Valor de tu casa",
-    "about": "Sobre mí",
-    "contact": "Contacto",
+    "search": "Buscar casas",
+    "join": "Únete a nuestra compañía",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "language": "Idioma"
@@ -57,11 +63,25 @@
     "skip": "Saltar intro"
   },
   "hero": {
+    "eyebrow": "Condado de Palm Beach, Florida",
+    "title": "Encuentra tu lugar en Palm Beach.",
+    "placeholder": "Ciudad, código postal o zona",
+    "search": "Buscar casas",
     "line1": "Experiencia local.",
     "line2": "Al servicio de compradores y vendedores en todo el condado de Palm Beach",
     "buy": "Comprar casa",
     "sell": "Vender mi casa",
     "value": "Conocer el valor de mi casa"
+  },
+  "communities": {
+    "featured": "Comunidades destacadas",
+    "all": "Ver todas las comunidades",
+    "title": "Comunidades",
+    "intro": "Comunidades del condado de Palm Beach donde Danieyis ha representado a compradores.",
+    "photoAlt": "Casa vendida en {name}, Florida",
+    "sold": "Casas vendidas aquí",
+    "search": "Buscar casas",
+    "pending": "descripción de la comunidad, por escribir por Dani."
   },
   "values": {
     "eyebrow": "Nuestros valores",
@@ -165,6 +185,7 @@
     "submit": "Enviar mensaje",
     "success": "Recibimos tu información. Danieyis la revisará personalmente y se comunicará contigo en breve.",
     "topics": {
+      "homes": "Busco casas en: ",
       "showing": "Me gustaría agendar una visita. Dirección o enlace de la propiedad: ",
       "info": "Me gustaría recibir más información sobre esta propiedad. Dirección o enlace: ",
       "alert": "Me gustaría recibir alertas de propiedades nuevas. Ciudades, rango de precio, habitaciones y baños: "
@@ -185,7 +206,6 @@
   "footer": {
     "tagline": "Bienes raíces con integridad.",
     "serving": "Al servicio del condado de Palm Beach",
-    "join": "Únete a nuestra compañía",
     "rights": "Todos los derechos reservados."
   },
   "start": {
@@ -246,6 +266,8 @@
       "info": "Solicitar información",
       "alert": "Crear una alerta de propiedades"
     },
+    "lookingIn": "Buscas casas en:",
+    "askDani": "Pregúntale a Dani por esta zona",
     "soonTitle": "Muy pronto, nuestro buscador de casas",
     "soonText": "Pronto podrás buscar por ciudad o código postal, filtrar por precio, habitaciones, baños y tipo de propiedad, y guardar tus favoritas aquí. Mientras tanto, cuéntanos qué buscas o explora estas plataformas.",
     "saveSoon": "Podrás guardar favoritas cuando lancemos nuestro buscador. Por ahora, envíanos la propiedad y te daremos seguimiento."

@@ -5,6 +5,8 @@ import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import Splash from '../components/home/Splash.astro';
 import Hero from '../components/home/Hero.astro';
+import Actions from '../components/home/Actions.astro';
+import FeaturedCommunities from '../components/home/FeaturedCommunities.astro';
 import Values from '../components/home/Values.astro';
 import Properties from '../components/home/Properties.astro';
 import About from '../components/home/About.astro';
@@ -26,6 +28,8 @@ const t = getDict(lang);
   <Header lang={lang} path="/" />
   <main>
     <Hero lang={lang} />
+    <Actions lang={lang} />
+    <FeaturedCommunities lang={lang} />
     <Values lang={lang} />
     <Properties lang={lang} />
     <About lang={lang} />

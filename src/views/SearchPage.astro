@@ -14,12 +14,17 @@ const contact = (topic: string) => link(lang, '/', `?topic=${topic}#contact`);
 ---
 
 <Layout lang={lang} title={meta.searchTitle} description={meta.searchDescription} path="/search">
-  <Header lang={lang} path="/search" solid />
+  <Header lang={lang} path="/search" />
   <main class="marble-values pt-36 pb-24 min-h-screen">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h1 class="font-serif text-4xl lg:text-6xl text-white font-light uppercase mb-4">{t.title}</h1>
       <p class="font-serif text-gold text-2xl mb-6">{t.subtitle}</p>
       <div class="w-16 h-px bg-gold mx-auto mb-10"></div>
+
+      <div id="search-result" hidden class="border border-gold/60 bg-black/25 px-6 py-6 mb-10 max-w-2xl mx-auto">
+        <p class="font-sans text-white mb-4">{t.lookingIn} <strong id="search-query" class="break-words"></strong></p>
+        <a id="search-contact" href={contact('homes')} class={`${btn} inline-block bg-gold border-gold text-forest-dark hover:bg-white`}>{t.askDani}</a>
+      </div>
 
       <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-3 mb-4">
         <a href="#idx-search" class={`${btn} bg-gold border-gold text-forest-dark hover:bg-white`}>{t.buttons.search}</a>
@@ -49,6 +54,16 @@ const contact = (topic: string) => link(lang, '/', `?topic=${topic}#contact`);
   <WhatsAppButton lang={lang} />
 
   <script is:inline define:vars={{ message: t.saveSoon }}>
+    // Búsqueda del Home: /search?q=... Al integrar el IDX, pasar este mismo texto al proveedor.
+    var q = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 80);
+    if (q) {
+      document.getElementById('search-query').textContent = q;
+      var a = document.getElementById('search-contact');
+      var url = new URL(a.href);
+      url.searchParams.set('q', q);
+      a.href = url.href;
+      document.getElementById('search-result').hidden = false;
+    }
     document.getElementById('save-property').addEventListener('click', function () {
       document.getElementById('save-note').textContent = message;
     });

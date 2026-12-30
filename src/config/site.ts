@@ -1,6 +1,9 @@
 // Datos centrales del sitio. Cambia aquí y se actualiza en todas las páginas,
 // formularios, política de privacidad y correos automáticos.
 
+/** Marca lo que Dani debe completar. No se muestra en el sitio publicado. */
+export const TODO = 'TODO_CONFIRMAR';
+
 export type Lang = 'en' | 'es';
 
 export const site = {
@@ -32,9 +35,9 @@ export const site = {
 
   instagram: 'https://www.instagram.com/yourpalmbeachbroker/',
 
-  // Logo provisional (captura de WhatsApp). Para reemplazarlo, sube un PNG/SVG a
-  // public/logos/, cambia `src` y pon `padded: false` si viene sin margen alrededor.
-  logo: { src: '/logos/logo.jpeg', padded: true },
+  // Logo provisional: la captura de WhatsApp (logo.jpeg) con el fondo quitado.
+  // Para reemplazarlo, sube el original a public/logos/ y cambia estos tres datos.
+  logo: { src: '/logos/logo-transparente.png', width: 1066, height: 627 },
 };
 
 export const whatsappUrl = `https://wa.me/${site.phoneE164.replace(/\D/g, '')}`;

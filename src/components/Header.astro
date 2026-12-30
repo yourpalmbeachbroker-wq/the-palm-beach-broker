@@ -4,93 +4,65 @@ import LangSwitch from './LangSwitch.astro';
 import SocialIcons from './SocialIcons.astro';
 import { getDict, type Lang } from '../i18n';
 import { link } from '../i18n/paths';
-import { site } from '../config/site';
-import { navItems } from '../config/navigation';
+import { mainNav, moreNav, contactNav } from '../config/navigation';
 
-interface Props {
-  lang: Lang;
-  path: string;
-  /** Fondo sólido desde el inicio, para páginas sin foto de portada. */
-  solid?: boolean;
-}
-const { lang, path, solid = false } = Astro.props;
-const t = getDict(lang);
-const items = navItems.map((item) => ({
-  label: t.nav[item.key],
-  href: link(lang, item.path, ('query' in item ? item.query : '') + ('hash' in item ? item.hash : '')),
-  button: 'button' in item,
-}));
-const presentation = `${site.ownerName} | ${site.ownerTitle[lang]}`;
-const solidClasses = 'bg-forest-dark/95 backdrop-blur-md shadow-lg';
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const t = getDict(lang).nav;
+const resolve = ({ key, path, suffix }: (typeof mainNav)[number]) => ({ label: t[key], href: link(lang, path, suffix) });
+const main = mainNav.map(resolve);
+const more = moreNav.map(resolve);
+const contact = resolve(contactNav);
+const button = 'inline-block bg-forest text-white font-sans font-semibold text-sm px-6 py-3 rounded-sm hover:bg-forest-dark transition-colors duration-300 whitespace-nowrap';
 ---
 
-<nav class:list={['fixed top-0 left-0 right-0 z-50 transition-all duration-500', solid && solidClasses]} id="main-nav" data-solid={solid ? 'true' : undefined}>
-  <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between gap-4 h-20">
-      <a href={link(lang, '/')} class="flex items-center gap-4 group min-w-0">
-        <Logo />
-        <span class="hidden xl:flex flex-col items-start">
-          <span class="font-sans text-white tracking-[0.18em] uppercase text-sm font-bold group-hover:text-gold transition-colors duration-300">{site.companyName}</span>
-          <span class="font-sans text-gold tracking-wide text-[11px] font-semibold mt-0.5">{presentation}</span>
-        </span>
-      </a>
+<nav class="on-cream fixed top-0 inset-x-0 z-50 bg-logo border-b border-forest/10" id="main-nav">
+  <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 h-20 lg:h-24">
+    <a href={link(lang, '/')}><Logo /></a>
 
-      <div class="hidden lg:flex items-center gap-5 xl:gap-6">
-        {items.map((item) => (
-          <a
-            href={item.href}
-            class:list={[
-              'font-sans tracking-widest uppercase text-xs whitespace-nowrap transition-colors duration-300',
-              item.button
-                ? 'border border-gold text-gold px-5 py-2.5 hover:bg-gold hover:text-forest-dark'
-                : 'text-white/90 hover:text-gold',
-            ]}
-          >{item.label}</a>
-        ))}
-        <LangSwitch lang={lang} path={path} />
-      </div>
+    <div class="hidden lg:flex items-center gap-7 xl:gap-9">
+      {main.map((item) => (
+        <a href={item.href} class="font-sans font-medium text-[15px] text-forest hover:text-forest-dark hover:underline underline-offset-8 decoration-gold decoration-2 whitespace-nowrap">{item.label}</a>
+      ))}
+      <a href={contact.href} class={button}>{contact.label}</a>
+      <LangSwitch lang={lang} path={path} />
+    </div>
 
-      <div class="flex items-center gap-2 lg:hidden">
-        <LangSwitch lang={lang} path={path} />
-        <button id="mobile-menu-btn" class="text-white hover:text-gold transition-colors p-2" aria-label={t.nav.openMenu} aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
+    <div class="flex items-center gap-2 lg:hidden">
+      <LangSwitch lang={lang} path={path} />
+      <button type="button" id="mobile-menu-btn" class="text-forest p-2" aria-label={t.openMenu} aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
     </div>
   </div>
 </nav>
 
-<div id="mobile-menu" class="hidden lg:hidden fixed inset-0 z-[60] overflow-y-auto" style="background: rgba(15,30,20,0.98); backdrop-filter: blur(10px);">
+<div id="mobile-menu" class="on-cream hidden lg:hidden fixed inset-0 z-[60] overflow-y-auto bg-logo">
   <div class="flex flex-col min-h-full">
-    <div class="flex items-center justify-between px-4 sm:px-6 h-20 border-b border-white/10">
+    <div class="flex items-center justify-between px-4 sm:px-6 h-20 flex-shrink-0 border-b border-forest/10">
       <Logo />
-      <button id="mobile-close-btn" class="text-white hover:text-gold transition-colors p-2" aria-label={t.nav.closeMenu}>
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
+      <div class="flex items-center gap-2">
+        <LangSwitch lang={lang} path={path} />
+        <button type="button" id="mobile-close-btn" class="text-forest p-2" aria-label={t.closeMenu}>
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
     </div>
-    <div class="flex flex-col items-center justify-center flex-1 gap-8 py-10">
-      {items.map((item) => (
-        <a
-          href={item.href}
-          class:list={[
-            'mobile-link font-sans uppercase text-center transition-colors duration-300',
-            item.button
-              ? 'text-sm tracking-widest border border-gold text-gold px-10 py-4 hover:bg-gold hover:text-forest-dark'
-              : 'text-white tracking-[0.3em] text-lg hover:text-gold',
-          ]}
-        >{item.label}</a>
-      ))}
+    <div class="flex flex-col items-center justify-center flex-1 gap-5 py-8 text-center">
+      {main.map((item) => <a href={item.href} class="mobile-link font-serif font-medium text-3xl text-forest">{item.label}</a>)}
+      <a href={contact.href} class:list={['mobile-link mt-2', button]}>{contact.label}</a>
+      <div class="w-12 h-px bg-gold my-1"></div>
+      {more.map((item) => <a href={item.href} class="mobile-link font-sans font-medium text-base text-forest py-1">{item.label}</a>)}
     </div>
-    <div class="flex items-center justify-center gap-8 pb-12"><SocialIcons /></div>
+    <div class="flex items-center justify-center gap-8 pb-10"><SocialIcons /></div>
   </div>
 </div>
 
 <script>
-  const nav = document.getElementById('main-nav')!;
   const menu = document.getElementById('mobile-menu')!;
   const openBtn = document.getElementById('mobile-menu-btn')!;
   const closeBtn = document.getElementById('mobile-close-btn')!;
@@ -107,12 +79,8 @@ const solidClasses = 'bg-forest-dark/95 backdrop-blur-md shadow-lg';
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !menu.classList.contains('hidden')) toggle(false);
   });
-
-  if (!nav.dataset.solid) {
-    const onScroll = () => {
-      ['bg-forest-dark/95', 'backdrop-blur-md', 'shadow-lg'].forEach((c) => nav.classList.toggle(c, window.scrollY > 50));
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
+  // Si la ventana crece hasta el menú de computadora, no dejar la página bloqueada.
+  matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches && !menu.classList.contains('hidden')) toggle(false);
+  });
 </script>

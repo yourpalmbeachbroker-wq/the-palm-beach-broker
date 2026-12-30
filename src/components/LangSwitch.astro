@@ -9,7 +9,7 @@ const names = { en: 'English', es: 'Español' };
 <div role="group" aria-label={getDict(lang).nav.language} class:list={['inline-flex items-center gap-2 text-xs tracking-widest', className]} style="font-family: 'Montserrat', sans-serif;">
   {languages.map((l, i) => (
     <>
-      {i > 0 && <span aria-hidden="true" style="color: rgba(255,255,255,.4)">|</span>}
+      {i > 0 && <span aria-hidden="true" style="color: rgba(45,74,62,.5)">|</span>}
       <a
         href={link(l, path)}
         hreflang={l}
@@ -17,7 +17,7 @@ const names = { en: 'English', es: 'Español' };
         data-lang-link={l}
         aria-label={names[l]}
         aria-current={l === lang ? 'true' : undefined}
-        style={`display:inline-block; padding:.5rem .25rem; font-size:.75rem; text-decoration:none; color:${l === lang ? '#c9a84c' : '#fff'}; font-weight:${l === lang ? 700 : 500};`}
+        style={`display:inline-block; padding:.5rem .25rem; font-size:.75rem; text-decoration:none; color:#2D4A3E; font-weight:${l === lang ? 700 : 500}; border-bottom:2px solid ${l === lang ? '#C9A84C' : 'transparent'};`}
       >{l.toUpperCase()}</a>
     </>
   ))}

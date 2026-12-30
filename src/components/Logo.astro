@@ -1,16 +1,9 @@
 ---
-// El logo provisional es un JPEG cuadrado con mucho margen: se recorta con CSS.
-// Con un PNG/SVG definitivo basta con cambiar site.logo en src/config/site.ts.
+// Logo sin fondo, para usar sobre crema (bg-logo). Archivo y medidas en src/config/site.ts.
 import { site } from '../config/site';
 interface Props { class?: string }
-const { class: className = 'w-[104px] h-[60px]' } = Astro.props;
-const { src, padded } = site.logo;
+const { class: className = 'h-[60px] lg:h-[74px]' } = Astro.props;
+const { src, width, height } = site.logo;
 ---
 
-<img
-  src={src}
-  alt={site.companyDisplay}
-  width="104"
-  height="60"
-  class:list={['rounded-sm flex-shrink-0', padded ? 'object-cover' : 'object-contain', className]}
-/>
+<img src={src} alt={site.companyDisplay} width={width} height={height} class:list={['w-auto flex-shrink-0', className]} />
