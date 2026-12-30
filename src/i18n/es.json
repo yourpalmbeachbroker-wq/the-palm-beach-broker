@@ -1,0 +1,336 @@
+{
+  "_revisionHumana": {
+    "_nota": "JSON no admite comentarios: aquí se listan las frases que una persona debe revisar antes de publicar. Este bloque no se muestra en el sitio.",
+    "privacy": "Traducción de un texto legal. Debe revisarla un abogado o la compañía.",
+    "common.consent": "Consentimiento legal para llamadas, correos y SMS.",
+    "start.consent": "Consentimiento legal.",
+    "join.consent": "Consentimiento legal nuevo para candidatos (no venía en la guía, tampoco en inglés).",
+    "testimonials.reviews": "Traducción de palabras de clientes: confirmar que respeta lo que dijeron.",
+    "about.bio": "Biografía en primera persona: Danieyis debe confirmar que suena como ella.",
+    "common.tagline": "Traducción del eslogan: confirmar si se traduce o se deja en inglés.",
+    "email": "Correo firmado por Danieyis.",
+    "join.questions.q3": "'Brokerage' se tradujo como 'compañía de bienes raíces'.",
+    "start.steps.s5": "'Liens' se tradujo como 'gravámenes'."
+  },
+  "meta": {
+    "homeTitle": "{companyDisplay} | Bienes raíces en el condado de Palm Beach, Florida",
+    "homeDescription": "{companyDisplay}. Bienes raíces con integridad. {owner}, {ownerShortTitle}, al servicio de compradores y vendedores en todo el condado de Palm Beach.",
+    "startTitle": "¿Quieres comprar o vender? | {companyDisplay}",
+    "startDescription": "Cuéntanos un poco sobre tus metas y {owner} se comunicará contigo personalmente.",
+    "successTitle": "Gracias | {companyDisplay}",
+    "successDescription": "Recibimos tu mensaje. Danieyis se comunicará contigo en breve.",
+    "privacyTitle": "Política de privacidad | {companyDisplay}",
+    "privacyDescription": "Cómo {companyDisplay} recopila, usa y protege tu información.",
+    "joinTitle": "Únete a nuestra compañía | {companyDisplay}",
+    "joinDescription": "Tu crecimiento. Tu negocio. Nuestro apoyo. Solicita unirte a {companyDisplay} en el condado de Palm Beach, Florida.",
+    "searchTitle": "Buscar casas en venta | {companyDisplay}",
+    "searchDescription": "Descubre tu próximo hogar en el sur de Florida."
+  },
+  "nav": {
+    "home": "Inicio",
+    "buy": "Comprar",
+    "sell": "Vender",
+    "homeValue": "Valor de tu casa",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma"
+  },
+  "common": {
+    "tagline": "Bienes raíces con integridad",
+    "select": "Selecciona una opción",
+    "optional": "Opcional",
+    "whatsapp": "Escríbenos por WhatsApp",
+    "privacyPolicy": "Política de privacidad",
+    "sending": "Enviando...",
+    "errorRequired": "Completa este campo.",
+    "errorEmail": "Escribe un correo electrónico válido.",
+    "errorPhone": "Escribe un número de teléfono válido.",
+    "errorChoice": "Elige al menos una opción.",
+    "errorSubmit": "No pudimos enviar tu información. Inténtalo de nuevo, o llámanos o envíanos un mensaje de texto al",
+    "consent": "Acepto que {entity} se comunique conmigo por llamada, correo electrónico y mensaje de texto sobre servicios de bienes raíces. Para dejar de recibir mensajes, puedes responder 'stop' en cualquier momento, o 'help' para recibir ayuda. También puedes usar el enlace para cancelar la suscripción en los correos. Pueden aplicarse tarifas de mensajes y datos. La frecuencia de los mensajes puede variar."
+  },
+  "splash": {
+    "browse": "Ver propiedades",
+    "touch": "Contáctanos",
+    "skip": "Saltar intro"
+  },
+  "hero": {
+    "line1": "Experiencia local.",
+    "line2": "Al servicio de compradores y vendedores en todo el condado de Palm Beach",
+    "buy": "Comprar casa",
+    "sell": "Vender mi casa",
+    "value": "Conocer el valor de mi casa"
+  },
+  "values": {
+    "eyebrow": "Nuestros valores",
+    "title": "Lo que nos define",
+    "items": ["Integridad", "Compromiso con el cliente", "Resultados"]
+  },
+  "properties": {
+    "eyebrow": "Selección especial",
+    "title": "Propiedades destacadas",
+    "text": "Una selección de casas representadas con éxito por Danieyis en Palm Beach, Miami y el sur de Florida, que refleja una sólida trayectoria de ventas cerradas.",
+    "recentlySold": "Recién vendida",
+    "sold": "Vendida",
+    "soldFor": "Vendida por",
+    "buyer": "Representación del comprador",
+    "seller": "Representación del vendedor",
+    "bed": "hab.",
+    "bath": "baños",
+    "types": { "singleFamily": "Casa unifamiliar", "condo": "Condominio", "townhome": "Townhouse", "villa": "Villa" },
+    "details": "Ver detalles",
+    "more": "Ver más"
+  },
+  "about": {
+    "meet": "Conoce a {owner}",
+    "photoAlt": "{owner}, {ownerTitle}",
+    "bio": [
+      "El condado de Palm Beach ha sido mi hogar desde 2009. Aquí he formado mi familia, mi carrera y un negocio basado en la integridad, la dedicación y una pasión genuina por ayudar a los demás.",
+      "Antes de entrar en los bienes raíces, trabajé más de una década en el sector de la salud, donde aprendí a escuchar, a defender los intereses de otras personas y a tomar decisiones importantes con compasión y precisión. Hoy, esos mismos valores guían la manera en que atiendo a mis clientes.",
+      "Como fundadora de {companyDisplay}, creé mi compañía con una visión clara: ofrecer una experiencia de bienes raíces más personal, transparente y orientada a resultados.",
+      "Trato cada transacción como si fuera la mía. Disfruto de verdad el arte de negociar, identificar oportunidades y encontrar soluciones creativas que protejan los intereses de mis clientes y los ayuden a alcanzar sus metas.",
+      "Ya sea que compres tu primera casa, vendas una propiedad muy querida o amplíes tu portafolio de inversión, puedes esperar consejos honestos, representación estratégica y mi compromiso personal desde nuestra primera conversación hasta mucho después del cierre.",
+      "Como madre, emprendedora y eterna aprendiz, creo en la disciplina, en el crecimiento continuo y en la importancia de construir algo con significado.",
+      "Espero ser tu corredora de bienes raíces de confianza por muchos años."
+    ],
+    "cta": "Trabaja conmigo"
+  },
+  "valuation": {
+    "eyebrow": "Valor de tu casa",
+    "title": "¿Cuánto vale tu casa?",
+    "subtitle": "Descubre el valor actual de tu casa en el mercado con un análisis gratuito y personalizado de una profesional local de bienes raíces.",
+    "address": "Dirección de la propiedad",
+    "type": "Tipo de propiedad",
+    "types": ["Casa unifamiliar", "Condominio", "Townhouse", "Villa", "Otro"],
+    "bedrooms": "Número de habitaciones",
+    "bathrooms": "Número de baños",
+    "renovations": "Renovaciones o mejoras recientes",
+    "timeline": "¿Cuándo piensas vender?",
+    "timelines": ["Lo antes posible", "De 1 a 3 meses", "De 3 a 6 meses", "De 6 a 12 meses", "Solo estoy explorando"],
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Número de teléfono",
+    "submit": "Obtener mi valoración gratis",
+    "success": "¡Gracias por tu solicitud! Revisaremos los datos de tu propiedad y prepararemos un análisis de mercado personalizado. Un miembro de nuestro equipo se comunicará contigo en breve."
+  },
+  "partners": {
+    "eyebrow": "Plataformas de confianza",
+    "title": "Explora más oportunidades",
+    "text": "Accede a los listados de propiedades más completos del sur de Florida a través de nuestras plataformas asociadas.",
+    "explore": "Ver listados",
+    "search": "Buscar casas en venta",
+    "imageAlt": "Propiedad de lujo"
+  },
+  "testimonials": {
+    "eyebrow": "Testimonios",
+    "title": "Experiencias de clientes",
+    "all": "Ver todas las reseñas en Google",
+    "reviews": [
+      { "name": "LAURA GARCIA", "role": "Compradora", "content": "Dani es realmente excepcional. Es honesta, sincera y se preocupa de verdad por sus clientes. Desde el principio estuvo siempre atenta y nos apoyó durante la búsqueda de nuestra casa. Tuvo muchísima paciencia con nosotros y siempre protegió nuestros intereses." },
+      { "name": "Cartier Thomas", "role": "Inquilino", "content": "¡No tengo suficientes palabras buenas para Danieyis Jimenez! Aunque era la agente del propietario, durante el proceso de alquiler nos hizo sentir su máxima prioridad desde el primer día. Fue increíblemente amable, paciente, profesional y atenta." },
+      { "name": "Luna Feliciano", "role": "Compradora", "content": "Dani fue absolutamente increíble. Luchó por conseguirnos las mejores condiciones y se tomó el tiempo de responder todas nuestras preguntas e inquietudes. Buscó exactamente lo que necesitábamos y queríamos en cada casa hasta que encontramos la indicada." },
+      { "name": "Maria Rodriguez", "role": "Vendedora", "content": "¡Excelente servicio! Danieyis Jimenez hizo que vender nuestra casa fuera muy fácil. Su conocimiento del mercado de Palm Beach es incomparable. La recomiendo mucho a quien busque una agente profesional y dedicada." },
+      { "name": "John Smith", "role": "Inversionista", "content": "Danieyis Jimenez es la mejor corredora con la que he trabajado en Florida. Entiende los números y el mercado. Responde muy rápido y siempre es profesional. Una verdadera aliada para cualquier inversionista de bienes raíces." }
+    ]
+  },
+  "startCta": {
+    "eyebrow": "¿No sabes por dónde empezar?",
+    "title": "Cuéntanos tus metas de bienes raíces",
+    "text": "Responde unas preguntas rápidas y Danieyis se comunicará contigo personalmente con orientación a tu medida para comprar o vender.",
+    "button": "¿Quieres comprar o vender?"
+  },
+  "contact": {
+    "title": "Conectemos",
+    "subtitle": "Tu camino en bienes raíces comienza aquí.",
+    "text": "Ya sea que quieras comprar, vender, invertir o simplemente explorar tus opciones, nuestro equipo está aquí para ofrecerte orientación experta, atención personalizada y apoyo profesional en cada paso.",
+    "phoneLabel": "Teléfono / WhatsApp",
+    "emailLabel": "Correo electrónico",
+    "officeLabel": "Oficina",
+    "call": "Llámanos",
+    "textUs": "Envíanos un texto",
+    "whatsapp": "WhatsApp",
+    "schedule": "Agenda una consulta",
+    "formTitle": "Envía un mensaje",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "email": "Correo electrónico",
+    "phone": "Número de teléfono",
+    "language": "Idioma preferido",
+    "languages": ["Inglés", "Español"],
+    "interest": "Me interesa",
+    "interests": ["Comprar", "Vender", "Alquilar", "Invertir", "Conocer el valor de mi casa", "Explorar opciones"],
+    "message": "Mensaje",
+    "submit": "Enviar mensaje",
+    "success": "Recibimos tu información. Danieyis la revisará personalmente y se comunicará contigo en breve.",
+    "topics": {
+      "showing": "Me gustaría agendar una visita. Dirección o enlace de la propiedad: ",
+      "info": "Me gustaría recibir más información sobre esta propiedad. Dirección o enlace: ",
+      "alert": "Me gustaría recibir alertas de propiedades nuevas. Ciudades, rango de precio, habitaciones y baños: "
+    }
+  },
+  "footer": {
+    "tagline": "Bienes raíces con integridad.",
+    "serving": "Al servicio del condado de Palm Beach",
+    "join": "Únete a nuestra compañía",
+    "rights": "Todos los derechos reservados."
+  },
+  "start": {
+    "step1": "Paso 1",
+    "titleHtml": "¿Quieres <em>comprar</em> o <em>vender</em>?",
+    "intro": "Responde unas preguntas rápidas y Danieyis se comunicará contigo personalmente.",
+    "iWant": "Quiero",
+    "buy": "Comprar una propiedad",
+    "sell": "Vender una propiedad",
+    "buyer": "Comprador",
+    "seller": "Vendedor",
+    "steps": {
+      "b1": { "title": "¿Qué quieres comprar?", "options": ["Casa", "Condominio", "Townhouse", "Abierto / Aún no lo sé"] },
+      "b2": { "title": "Aproximadamente, ¿cuál es tu puntaje de crédito?", "options": ["740+ (Excelente)", "700 - 739", "660 - 699", "620 - 659", "Menos de 620", "No lo sé"] },
+      "b3": { "title": "¿Cuál es tu presupuesto?", "label": "Precio de compra aproximado", "placeholder": "p. ej. $450,000 - $600,000" },
+      "b4": { "title": "¿Qué zonas o códigos postales te interesan?", "label": "Ciudades, vecindarios o códigos postales", "placeholder": "p. ej. Palm Beach Gardens, Wellington, 33411, 33414..." },
+      "b5": { "title": "¿Cuánto tienes para el pago inicial?", "label": "Cantidad aproximada (o porcentaje)", "placeholder": "p. ej. $50,000 o 10%" },
+      "b6": { "title": "¿Estás trabajando con otro agente de bienes raíces?", "options": ["No", "Sí"] },
+      "b7": { "title": "¿Cuál es el mejor momento para contactarte?", "options": ["Mañana", "Tarde", "Noche", "Cualquier momento"] },
+      "b8": { "title": "¿Prefieres mensaje de texto o llamada?", "options": ["Texto", "Llamada", "Cualquiera"] },
+      "s1": { "title": "Dirección de la propiedad", "label": "Calle, ciudad, estado, código postal", "placeholder": "p. ej. 123 Ocean Dr, Palm Beach, FL 33480" },
+      "s2": { "title": "¿Cuándo te gustaría vender?", "options": ["Lo antes posible", "De 1 a 3 meses", "De 3 a 6 meses", "De 6 a 12 meses", "Solo estoy explorando"] },
+      "s3": { "title": "¿Cuánto debes de la hipoteca?", "label": "Saldo aproximado (o \"Pagada\")", "placeholder": "p. ej. $220,000 o Pagada" },
+      "s4": { "title": "¿Cuántos años tiene el techo?", "options": ["0 - 5 años", "6 - 10 años", "11 - 15 años", "16+ años", "No lo sé"] },
+      "s5": { "title": "¿Hay gravámenes o asuntos legales sobre la propiedad?", "options": ["No", "Sí", "No lo sé"], "label": "Si es así, descríbelo brevemente (opcional)", "placeholder": "Detalles opcionales..." },
+      "s6": { "title": "¿La propiedad está alquilada o vacía?", "options": ["Vive el propietario", "Alquilada", "Vacía"] },
+      "s7": { "title": "¿Cuándo piensas mudarte?", "label": "Fecha aproximada o plan de mudanza", "placeholder": "p. ej. Después del cierre, junio de 2026, me mudo de ciudad..." },
+      "s8": { "title": "¿Cuál es el mejor momento para contactarte?", "options": ["Mañana", "Tarde", "Noche", "Cualquier momento"] },
+      "s9": { "title": "¿Prefieres mensaje de texto o llamada?", "options": ["Texto", "Llamada", "Cualquiera"] }
+    },
+    "almost": "Ya casi terminamos",
+    "reachTitle": "¿Cómo puede Danieyis comunicarse contigo?",
+    "reachText": "Tu información es privada y solo se usará para contactarte sobre tu consulta.",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "consent": "Al enviar, aceptas que {entity} se comunique contigo por llamada, correo electrónico y mensaje de texto sobre servicios de bienes raíces.",
+    "seeOur": "Consulta nuestra",
+    "back": "Atrás",
+    "continue": "Continuar",
+    "submit": "Enviar"
+  },
+  "success": {
+    "eyebrow": "Mensaje recibido",
+    "title": "Gracias",
+    "line1": "Recibimos tu información.",
+    "line2": "Danieyis la revisará personalmente y se comunicará contigo en breve.",
+    "home": "Volver al inicio"
+  },
+  "search": {
+    "title": "Buscar casas en venta",
+    "subtitle": "Descubre tu próximo hogar en el sur de Florida.",
+    "buttons": {
+      "search": "Buscar propiedades",
+      "save": "Guardar propiedad",
+      "showing": "Agendar una visita",
+      "info": "Solicitar información",
+      "alert": "Crear una alerta de propiedades"
+    },
+    "soonTitle": "Muy pronto, nuestro buscador de casas",
+    "soonText": "Pronto podrás buscar por ciudad o código postal, filtrar por precio, habitaciones, baños y tipo de propiedad, y guardar tus favoritas aquí. Mientras tanto, cuéntanos qué buscas o explora estas plataformas.",
+    "saveSoon": "Podrás guardar favoritas cuando lancemos nuestro buscador. Por ahora, envíanos la propiedad y te daremos seguimiento."
+  },
+  "join": {
+    "title": "Únete a nuestra compañía",
+    "subtitle": "Tu crecimiento. Tu negocio. Nuestro apoyo.",
+    "paragraphs": [
+      "En {companyDisplay} creemos en construir una comunidad de profesionales de bienes raíces con ambición, que valoran la integridad, la responsabilidad, la colaboración y el crecimiento continuo.",
+      "Tanto si tienes experiencia como agente como si apenas comienzas tu carrera en bienes raíces, buscamos personas listas para crecer, tener éxito y construir un negocio del que se sientan orgullosas."
+    ],
+    "cta": "Explorar oportunidades",
+    "offerTitle": "Lo que ofrecemos",
+    "offers": [
+      "Estructura de comisiones competitiva",
+      "Sin cuotas mensuales de la compañía",
+      "Mentoría personalizada",
+      "Oportunidades de generación de clientes",
+      "Apoyo en marketing y tecnología",
+      "Desarrollo profesional",
+      "Acceso directo a la corredora",
+      "Oportunidades de crecimiento profesional",
+      "Ambiente de trabajo colaborativo"
+    ],
+    "welcome": "Tanto si estás comenzando como si tienes años de experiencia, nos encantaría conocer tus metas y lo que buscas en tu próxima compañía.",
+    "time": "Unos 3 minutos",
+    "stepOf": "Paso {n} de 4",
+    "steps": ["Queremos conocerte", "Licencia y experiencia", "Producción y metas", "La compañía ideal para ti"],
+    "fields": {
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "phone": "Número de teléfono",
+      "city": "Ciudad de residencia",
+      "languages": "Idiomas que hablas",
+      "website": "Instagram o sitio web profesional (opcional)"
+    },
+    "languages": ["Inglés", "Español", "Portugués", "Criollo haitiano", "Francés", "Otro"],
+    "brokerageName": "Nombre de tu compañía actual (opcional)",
+    "questions": {
+      "q1": { "title": "¿Cuál es el estado actual de tu licencia de bienes raíces?", "options": ["Licencia de Florida activa", "Licencia de Florida inactiva", "Estudio actualmente en una escuela de bienes raíces", "Estoy solicitando mi licencia de Florida", "Tengo licencia en otro estado"] },
+      "q2": { "title": "¿Cuánto tiempo llevas en bienes raíces?", "options": ["Licencia recién obtenida", "Menos de 1 año", "De 1 a menos de 3 años", "De 3 a menos de 5 años", "5 años o más"] },
+      "q3": { "title": "¿Estás afiliado actualmente a una compañía de bienes raíces?", "options": ["Sí", "No"] },
+      "q4": { "title": "¿Piensas trabajar en bienes raíces a tiempo completo o parcial?", "options": ["Tiempo completo", "Tiempo parcial", "Tiempo parcial, con planes de pasar a tiempo completo"] },
+      "q5": { "title": "¿Cuántas transacciones has cerrado en los últimos 12 meses?", "options": ["0", "1–5", "6–10", "11–20", "21–30", "31+"] },
+      "q6": { "title": "¿Cuál fue tu volumen total de ventas en los últimos 12 meses?", "options": ["Aún sin ventas", "Menos de $1M", "De $1M a menos de $3M", "De $3M a menos de $5M", "De $5M a menos de $10M", "$10M o más"] },
+      "q7": { "title": "¿Cuál es tu meta de ingresos anuales en bienes raíces?", "options": ["Menos de $25,000", "$25,000–$49,999", "$50,000–$74,999", "$75,000–$99,999", "$100,000–$149,999", "$150,000–$249,999", "$250,000 o más"] },
+      "q8": { "title": "¿Cómo consigues clientes actualmente?", "hint": "Selecciona todas las que correspondan.", "options": ["Red personal", "Referidos", "Redes sociales", "Leads pagados", "Open houses", "Llamadas en frío y prospección", "Leads de la compañía", "Aún estoy construyendo mi negocio"] },
+      "q9": { "title": "¿Qué buscas en tu próxima compañía?", "hint": "Selecciona todas las que correspondan.", "options": ["Mejor estructura de comisiones", "Mentoría y capacitación", "Oportunidades de leads", "Apoyo en marketing", "Tecnología y CRM", "Disponibilidad del bróker", "Cultura de la compañía", "Responsabilidad y planificación del negocio", "Crecimiento profesional"] },
+      "q10": { "title": "¿Qué áreas de bienes raíces te interesan más?", "hint": "Selecciona todas las que correspondan.", "options": ["Ventas residenciales", "Propiedades de lujo", "Propiedades de inversión", "Construcción nueva", "Alquileres", "Bienes raíces comerciales", "Compradores de primera vivienda"] },
+      "q11": { "title": "¿Cuántas horas por semana puedes dedicar a tu negocio de bienes raíces?", "options": ["Menos de 10", "10–19", "20–29", "30–39", "40+"] },
+      "q12": { "title": "¿Te sientes cómodo usando un CRM y siguiendo un sistema estructurado de seguimiento de leads?", "options": ["Sí", "Sí, con capacitación", "Nunca he usado un CRM, pero estoy dispuesto a aprender", "No"] },
+      "q13": { "title": "¿Cuál es tu mayor desafío en bienes raíces en este momento?" },
+      "q14": { "title": "¿Por qué te interesa unirte a {companyDisplay}?" },
+      "q15": { "title": "¿Cuándo te gustaría unirte a una nueva compañía?", "options": ["De inmediato", "En los próximos 30 días", "En 31–60 días", "En 61–90 días", "Solo estoy explorando mis opciones"] }
+    },
+    "consent": "Al enviar, aceptas que {entity} se comunique contigo por llamada, correo electrónico y mensaje de texto sobre tu solicitud.",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "submit": "Enviar mi solicitud",
+    "successTitle": "¡Gracias por tu solicitud!",
+    "successText": "Revisaré personalmente tu solicitud.",
+    "successCalendar": "Puedes agendar una llamada inicial a continuación.",
+    "schedule": "Agendar una entrevista",
+    "homeEyebrow": "Para agentes de bienes raíces"
+  },
+  "email": {
+    "subject": "Gracias por tu interés en {companyDisplay}",
+    "greeting": "Hola, {firstName}:",
+    "greetingNoName": "Hola:",
+    "body": [
+      "Gracias por tu interés en unirte a {companyDisplay}. Me entusiasma conocer más sobre tu experiencia, tus metas y el negocio que quieres construir.",
+      "Revisaré personalmente tu solicitud y me comunicaré contigo para conversar sobre cómo nuestra compañía puede apoyar tu crecimiento.",
+      "¡Espero que hablemos pronto!"
+    ],
+    "closing": "Un cordial saludo,"
+  },
+  "privacy": {
+    "eyebrow": "Legal",
+    "title": "Política de privacidad",
+    "intro": "Última actualización: marzo de 2026. Esta Política de privacidad describe cómo {entity} recopila, usa y protege tu información cuando utilizas nuestro sitio web o nuestros servicios de bienes raíces.",
+    "sections": [
+      { "title": "1. Información que recopilamos", "text": "Podemos recopilar tu nombre, correo electrónico, número de teléfono, preferencias de propiedad y cualquier información que proporciones al contactarnos o completar formularios en nuestro sitio web." },
+      { "title": "2. Cómo usamos tu información", "text": "Usamos tu información para prestar servicios de bienes raíces, responder consultas, enviar alertas de propiedades y comunicaciones de marketing, y mejorar nuestro sitio web." },
+      { "title": "3. Mensajes de texto y correos electrónicos (consentimiento para SMS)", "text": "Al enviar tu información de contacto, aceptas recibir llamadas, correos electrónicos y mensajes de texto de {entity} relacionados con servicios de bienes raíces. Pueden aplicarse tarifas de mensajes y datos. La frecuencia de los mensajes puede variar. Puedes cancelar en cualquier momento respondiendo STOP a cualquier mensaje de texto o usando el enlace para cancelar la suscripción en nuestros correos." },
+      { "title": "4. Divulgación de información", "text": "No vendemos tu información personal. Podemos compartirla con proveedores de servicios que nos ayudan a operar nuestro negocio, o cuando la ley lo exija." },
+      { "title": "5. Términos y condiciones - Servicios de SMS", "text": "", "items": [
+        { "title": "Consentimiento para la comunicación por SMS", "text": "La información obtenida como parte del proceso de consentimiento para SMS no se compartirá con terceros con fines de marketing." },
+        { "title": "Tipos de comunicaciones por SMS", "text": "Si aceptas recibir mensajes de texto, puedes recibir mensajes relacionados con recordatorios de citas, mensajes de seguimiento y consultas de facturación." },
+        { "title": "Frecuencia de los mensajes", "text": "La frecuencia de los mensajes puede variar según tus interacciones con nosotros." },
+        { "title": "Posibles cargos", "text": "Pueden aplicarse tarifas estándar de mensajes y datos según el plan de tu operador móvil." },
+        { "title": "Cómo dar tu consentimiento", "text": "Puedes aceptar recibir mensajes SMS al enviar un formulario del sitio web o al dar de otra forma tu consentimiento expreso para que nos comuniquemos contigo." },
+        { "title": "Cómo cancelar", "text": "Puedes cancelar en cualquier momento respondiendo STOP a cualquier mensaje SMS. También puedes contactarnos directamente para solicitar que dejemos de enviarte mensajes de texto." },
+        { "title": "Ayuda", "text": "Responde HELP a cualquier mensaje de texto para recibir ayuda, o contáctanos a través de nuestro sitio web." }
+      ] },
+      { "title": "6. Seguridad de los datos", "text": "Tomamos medidas razonables para proteger tu información personal, pero ningún método de transmisión por internet es completamente seguro." },
+      { "title": "7. Tus opciones", "text": "Puedes contactarnos en cualquier momento para actualizar tu información, dejar de recibir comunicaciones o solicitar que eliminemos tus datos personales cuando la ley lo permita." },
+      { "title": "8. Contacto", "text": "Si tienes preguntas sobre esta Política de privacidad, comunícate con {entity} mediante la información de contacto que aparece en este sitio web." }
+    ]
+  }
+}
