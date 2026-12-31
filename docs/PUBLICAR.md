@@ -5,8 +5,8 @@ Código terminado en la rama `nuevo-sitio`, salvo el logo original. Compila y pa
 
 ## Pendientes
 **Necesarios antes de publicar**
-- [ ] Limitar el aviso de Netlify a `followupboss.me` y agregar el de Gmail (ver "Avisos de Netlify").
-- [ ] Crear `SMTP_USER` y `SMTP_PASS` en Netlify (ver "Variables de entorno").
+- [ ] Quitar los avisos de Netlify a `followupboss.me`, después de confirmar la prueba (ver "Avisos de Netlify").
+- [ ] Crear `SMTP_PASS` como secreta en Netlify. `SMTP_USER` ya existe; no marcarla como secreta, porque ese correo aparece en el sitio y el escáner de Netlify haría fallar la publicación.
 - [ ] Abrir la vista previa y probar los formularios con Follow Up Boss y correos reales, con datos propios que después se borran (ver "Vista previa").
 - [ ] Preparar Follow Up Boss para candidatos (ver "En Follow Up Boss").
 - [ ] Revisar las traducciones listadas en `_revisionHumana`, al inicio de `src/i18n/es.json`.
@@ -30,7 +30,7 @@ Código terminado en la rama `nuevo-sitio`, salvo el logo original. Compila y pa
 | Variable | Estado | Para qué |
 |---|---|---|
 | `FUB_API_KEY` | Ya existe | Follow Up Boss |
-| `SMTP_USER` | **Falta** | Cuenta de Gmail que envía los correos |
+| `SMTP_USER` | Ya existe | Cuenta de Gmail que envía los correos |
 | `SMTP_PASS` | **Falta** | Contraseña de aplicación de esa cuenta (Google > Seguridad; requiere verificación en dos pasos). No es la contraseña normal |
 | `NOTIFY_EMAIL` | Opcional | Quién recibe las solicitudes de agentes y de citas. Por defecto, el correo de `site.ts` |
 | `SMTP_HOST`, `SMTP_PORT` | Opcional | Solo si no es Gmail |
@@ -38,16 +38,16 @@ Código terminado en la rama `nuevo-sitio`, salvo el logo original. Compila y pa
 Sin `SMTP_*` las solicitudes se guardan en FUB, pero no sale el correo de agradecimiento ni el aviso directo a Gmail. En ese caso queda una copia en Netlify Forms, que avisa a las direcciones configuradas allí.
 
 ## Avisos de Netlify (Forms > Submission notifications)
-Hoy hay dos avisos para "any form": uno a `thepalmbeachbroker@yahoo.com` y otro a `thepalmbeachbroker@followupboss.me`.
+Al empezar había dos avisos para "any form": uno a `thepalmbeachbroker@yahoo.com` y otro a `thepalmbeachbroker@followupboss.me`.
 
-1. **Antes de publicar:** cambiar el de `followupboss.me` para que cubra solo `contact` y `questionnaire`. Si no, las solicitudes de agentes que pasen por Netlify Forms entrarán en FUB como leads normales, y las valoraciones (y algunas citas) llegarán dos veces.
-2. Agregar un aviso por correo a `yourpalmbeachbroker@gmail.com` para "any form". Netlify puede pedir que esa dirección confirme.
+1. **Quitar los avisos a `followupboss.me`** cuando se confirme en la vista previa que los leads llegan por la API. Hasta entonces, un mismo envío puede registrarse dos veces en FUB.
+2. El aviso a `yourpalmbeachbroker@gmail.com` para "any form" ya está creado (31 de diciembre de 2026).
 
 ## Cómo viaja cada formulario
 | Formulario | Netlify Forms | Follow Up Boss |
 |---|---|---|
-| `contact` | Siempre | Por el correo de Netlify, como hasta ahora |
-| `questionnaire` (/start) | Siempre | Por el correo de Netlify, como hasta ahora |
+| `contact` | Siempre | API, `Website - Contact Form` |
+| `questionnaire` (/start, compradores y vendedores) | Siempre | API, `Website - Buyer & Seller Questionnaire` |
 | `home-valuation` | Siempre | API, `Website - Home Valuation` |
 | `appointment-request` (citas) | Solo si falla FUB o el aviso por correo | API, `Website - Appointment Request` |
 | `agent-application` (/join) | Solo si falla FUB o el aviso por correo | API, `Website - Agent Recruitment` |
@@ -56,7 +56,7 @@ La función está en `netlify/functions/lead.mts`. Los candidatos se crean con `
 
 ## En Follow Up Boss (a mano)
 - Comprobar que el usuario se llama exactamente "Danieyis Jimenez"; si no, el candidato queda sin asignar.
-- Crear la lista filtrada y el plan de seguimiento para candidatos con los nombres de la guía. La función no aplica el plan automáticamente.
+- El plan de seguimiento de candidatos ya está creado; hay que aplicarlo a mano. Falta la lista filtrada: FUB solo permite crearla cuando algún contacto tenga la etiqueta de reclutamiento.
 - Excluir la etiqueta de reclutamiento de cualquier campaña que se active por etiquetas o listas.
 
 ## Probar en local

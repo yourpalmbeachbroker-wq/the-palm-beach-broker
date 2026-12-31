@@ -5,6 +5,7 @@ import { site } from '../../src/config/site.ts';
 import { getDict, type Lang } from '../../src/i18n/index.ts';
 import { joinQuestions, JOIN_FIELDS as J, MULTI_SEPARATOR } from '../../src/data/join.ts';
 import { APPOINTMENT_FIELDS as A } from '../../src/data/appointment.ts';
+import { startSteps } from '../../src/data/start.ts';
 import { VALUATION_FIELDS as V } from '../../src/data/valuation.ts';
 
 export interface Deps {
@@ -41,9 +42,9 @@ const bad = (error: string): Result => ({ status: 400, body: { saved: false, not
 
 export async function handleLead(form: Form, deps: Deps): Promise<Result> {
   // Trampa anti-spam: responde como si todo fuera bien, sin guardar nada.
-  if (read(form, 'bot-field')) return { status: 200, body: { saved: true, notified: true } };
+  if (read(form, 'bot-field') || read(form, '_honey')) return { status: 200, body: { saved: true, notified: true } };
   const type = read(form, 'form-name');
-  const handlers = { 'agent-application': handleApplication, 'home-valuation': handleValuation, 'appointment-request': handleAppointment };
+  const handlers = { 'agent-application': handleApplication, 'home-valuation': handleValuation, 'appointment-request': handleAppointment, contact: handleContact, questionnaire: handleQuestionnaire };
   const handler = Object.hasOwn(handlers, type) ? handlers[type as keyof typeof handlers] : null;
   if (!handler) return bad('unknown form');
   try {
@@ -89,6 +90,65 @@ async function handleValuation(form: Form, deps: Deps): Promise<Result> {
     },
   });
   // El aviso por correo de este formulario lo envía Netlify Forms.
+  return { status: 200, body: { saved: true, notified: false } };
+}
+
+async function handleContact(form: Form, deps: Deps): Promise<Result> {
+  const get = (key: string, max?: number) => read(form, key, max);
+  const phone = get('phone', 40); // opcional en este formulario
+  if (!get('first_name') || !get('last_name') || !isEmail(get('email')) || (phone && !isPhone(phone))) return bad('invalid fields');
+  if (!deps.apiKey) throw new Error('FUB_API_KEY missing');
+
+  await createFub(deps.apiKey, deps.fetcher).sendEvent({
+    source: 'Website - Contact Form',
+    system: 'ThePalmBeachBrokerWebsite',
+    type: 'General Inquiry',
+    message: [
+      `Interested In: ${get('interest') || 'Not provided'}`,
+      `Preferred Language: ${get('preferred_language') || get('Language')}`,
+      `Message: ${get('message', 2000) || 'Not provided'}`,
+      ...(get('Campaign') ? [`Campaign: ${get('Campaign', 500)}`] : []),
+    ].join('\n'),
+    person: {
+      firstName: get('first_name'),
+      lastName: get('last_name'),
+      emails: [{ value: get('email') }],
+      ...(phone && { phones: [{ value: phone }] }),
+    },
+  });
+  return { status: 200, body: { saved: true, notified: false } };
+}
+
+async function handleQuestionnaire(form: Form, deps: Deps): Promise<Result> {
+  const get = (key: string, max?: number) => read(form, key, max);
+  const leadType = get('Lead Type');
+  // /start acepta teléfonos desde 7 dígitos.
+  const phoneOk = get('Phone').replace(/\D/g, '').length >= 7;
+  if (!['Buyer', 'Seller'].includes(leadType) || !get('First Name') || !get('Last Name') || !isEmail(get('Email')) || !phoneOk) {
+    return bad('invalid fields');
+  }
+  if (!deps.apiKey) throw new Error('FUB_API_KEY missing');
+
+  const fields = startSteps
+    .filter((step) => step.role === leadType.toLowerCase())
+    .flatMap((step) => ('notes' in step && step.notes ? [step.field, step.notes] : [step.field]));
+  await createFub(deps.apiKey, deps.fetcher).sendEvent({
+    source: 'Website - Buyer & Seller Questionnaire',
+    system: 'ThePalmBeachBrokerWebsite',
+    type: leadType === 'Seller' ? 'Seller Inquiry' : 'General Inquiry',
+    message: [
+      `Lead Type: ${leadType}`,
+      ...fields.map((field) => `${field}: ${get(field, 1000) || 'Not provided'}`),
+      `Preferred Language: ${get('Language')}`,
+    ].join('\n'),
+    person: {
+      firstName: get('First Name'),
+      lastName: get('Last Name'),
+      emails: [{ value: get('Email') }],
+      phones: [{ value: get('Phone', 40) }],
+    },
+    ...(leadType === 'Seller' && get('Property Address') && { property: { street: get('Property Address') } }),
+  });
   return { status: 200, body: { saved: true, notified: false } };
 }
 

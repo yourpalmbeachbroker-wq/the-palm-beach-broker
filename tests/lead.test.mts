@@ -123,6 +123,33 @@ test('cita: fecha u hora inválidas se rechazan, y si FUB falla se informa', asy
   assert.equal((await handleLead(appointment, deps)).body.saved, false);
 });
 
+test('contacto: evento en FUB, con o sin teléfono', async () => {
+  const contact = { 'form-name': 'contact', first_name: 'Joe', last_name: 'Doe', email: 'joe@example.com', phone: '', interest: 'Buying', preferred_language: 'Spanish', message: 'Hola' };
+  const { calls, deps } = setup();
+  assert.equal((await handleLead(contact, deps)).body.saved, true);
+  assert.equal(calls[0].body.source, 'Website - Contact Form');
+  assert.equal(calls[0].body.person.phones, undefined);
+  await handleLead({ ...contact, phone: '5615550101' }, deps);
+  assert.equal(calls[1].body.person.phones[0].value, '5615550101');
+  assert.equal((await handleLead({ ...contact, email: 'x' }, deps)).status, 400);
+});
+
+test('cuestionario: comprador y vendedor, solo con sus respuestas y sin etiqueta de reclutamiento', async () => {
+  const base = { 'form-name': 'questionnaire', 'First Name': 'Joe', 'Last Name': 'Doe', Email: 'joe@example.com', Phone: '5615550101', Budget: '$500,000', 'Property Address': '1 Main St', 'Roof Age': '0-5 years' };
+  const { calls, deps } = setup();
+  await handleLead({ ...base, 'Lead Type': 'Buyer' }, deps);
+  await handleLead({ ...base, 'Lead Type': 'Seller' }, deps);
+  const [buyer, seller] = calls.map((c) => c.body);
+  assert.equal(buyer.type, 'General Inquiry');
+  assert.match(buyer.message, /Budget: \$500,000/);
+  assert.doesNotMatch(buyer.message, /Roof Age/);
+  assert.equal(seller.type, 'Seller Inquiry');
+  assert.match(seller.message, /Roof Age: 0-5 years/);
+  assert.equal(seller.property.street, '1 Main St');
+  assert.ok(!JSON.stringify(calls).includes('Agent Recruitment'));
+  assert.equal((await handleLead({ ...base, 'Lead Type': 'Otro' }, deps)).status, 400);
+});
+
 test('lead flow archivado (204) cuenta como fallo', async () => {
   const { deps } = setup([], { 'POST /events': [204] });
   assert.equal((await handleLead(valuation, deps)).body.saved, false);

@@ -42,7 +42,7 @@ export async function sendCrmFirst(form: HTMLFormElement): Promise<boolean> {
 }
 
 /** Netlify Forms siempre guarda el envío; el CRM es un paso adicional. */
-async function sendBoth(form: HTMLFormElement): Promise<boolean> {
+export async function sendBoth(form: HTMLFormElement): Promise<boolean> {
   const [stored, crm] = await Promise.all([
     sendToNetlify(form),
     form.dataset.crm === 'true' ? sendToCrm(form) : { saved: false },

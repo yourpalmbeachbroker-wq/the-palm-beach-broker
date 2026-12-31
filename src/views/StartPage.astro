@@ -1,12 +1,13 @@
 ---
 // /start - Cuestionario de compradores y vendedores. Se envía a Netlify Forms ("questionnaire").
-// Netlify reenvía esos envíos a Follow Up Boss por correo (Forms > Submission notifications).
+// y a Follow Up Boss por /api/lead (src/scripts/start.ts).
 import '../styles/questionnaire.css';
 import Layout from '../layouts/Layout.astro';
 import QuestionnaireBar from '../components/QuestionnaireBar.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { getDict, type Lang } from '../i18n';
 import { link } from '../i18n/paths';
+import { site } from '../config/site';
 import { startSteps } from '../data/start';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -23,7 +24,7 @@ const big = "font-weight:600;font-size:19px;";
     <main class="wrap">
       <div class="progress"><span id="bar"></span></div>
 
-      <form id="qForm" name="questionnaire" method="POST" action={link(lang, '/success')} data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <form id="qForm" name="questionnaire" method="POST" action={link(lang, '/success')} data-netlify="true" netlify-honeypot="bot-field" novalidate data-crm="true" data-sending={common.sending}>
         <input type="hidden" name="form-name" value="questionnaire" />
         <input type="hidden" name="Language" value={lang === 'es' ? 'Spanish' : 'English'} />
         <input type="hidden" name="_cc" value={FUB_LEAD_EMAIL} />
@@ -96,6 +97,9 @@ const big = "font-weight:600;font-size:19px;";
           </p>
         </section>
 
+        <p id="q-status" class="field-error" role="alert" hidden>
+          {common.errorSubmit} <a href={`tel:${site.phoneE164}`} style="text-decoration:underline">{site.phoneDisplay}</a>.
+        </p>
         <div class="nav">
           <button type="button" class="btn btn-ghost" id="backBtn" style="visibility:hidden;">&larr; {t.back}</button>
           <button type="button" class="btn btn-primary" id="nextBtn" disabled>{t.continue} &rarr;</button>
@@ -106,6 +110,9 @@ const big = "font-weight:600;font-size:19px;";
   </div>
   <WhatsAppButton lang={lang} />
 
+  <script>
+    import '../scripts/start.ts';
+  </script>
   <script is:inline>
     (function () {
       const form = document.getElementById('qForm');
