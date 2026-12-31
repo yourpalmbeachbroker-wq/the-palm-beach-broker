@@ -20,7 +20,10 @@ interface Props {
 const { lang, title, description, path, image = 'home', noindex = false, bodyClass = '' } = Astro.props;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const url = abs(link(lang, path));
-const ogImage = abs(`/og/${image}-${lang}.jpg`);
+// URL canónica, hreflang, og:url y sitemap usan siempre el dominio oficial. Solo la imagen para
+// compartir sale de la vista previa mientras no se publica, porque aún no existe en el dominio.
+const previewUrl = process.env.CONTEXT !== 'production' ? process.env.DEPLOY_PRIME_URL : undefined;
+const ogImage = new URL(`/og/${image}-${lang}.jpg`, previewUrl || Astro.site).href;
 ---
 
 <!doctype html>
