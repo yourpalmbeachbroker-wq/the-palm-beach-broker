@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "homeTitle": "{companyDisplay} | Real Estate in Palm Beach County, Florida",
+    "homeDescription": "{companyDisplay}. Real Estate With Integrity. {owner}, {ownerTitle}, serving buyers and sellers throughout Palm Beach County.",
+    "startTitle": "Looking to Buy or Sell? | {companyDisplay}",
+    "startDescription": "Tell us a little about your real estate goals and {owner} will personally reach out.",
+    "successTitle": "Thank You | {companyDisplay}",
+    "successDescription": "Your message has been received. Danieyis will be in touch with you shortly.",
+    "privacyTitle": "Privacy Policy | {companyDisplay}",
+    "privacyDescription": "How {companyDisplay} collects, uses and protects your information.",
+    "joinTitle": "Join Our Brokerage | {companyDisplay}",
+    "joinDescription": "Your Growth. Your Business. Our Support. Apply to join {companyDisplay} in Palm Beach County, Florida.",
+    "communitiesTitle": "Communities in Palm Beach County | {companyDisplay}",
+    "communitiesDescription": "Communities in Palm Beach County, Florida, where {owner} has represented home buyers.",
+    "searchTitle": "Search Homes for Sale | {companyDisplay}",
+    "searchDescription": "Discover Your Next Home in South Florida."
+  },
+  "nav": {
+    "home": "Home",
+    "buy": "Buy",
+    "sell": "Sell",
+    "communities": "Communities",
+    "about": "About Dani",
+    "contact": "Contact Dani",
+    "homeValue": "Home Value",
+    "search": "Search Homes",
+    "join": "Join Our Brokerage",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "common": {
+    "tagline": "Real Estate With Integrity",
+    "select": "Select an option",
+    "optional": "Optional",
+    "whatsapp": "Chat on WhatsApp",
+    "privacyPolicy": "Privacy Policy",
+    "sending": "Sending...",
+    "errorRequired": "Please complete this field.",
+    "errorEmail": "Please enter a valid email address.",
+    "errorPhone": "Please enter a valid phone number.",
+    "errorDate": "Please choose today or a later date.",
+    "errorChoice": "Please choose at least one option.",
+    "errorSubmit": "We couldn't send your information. Please try again, or call or text us at",
+    "consent": "I agree to be contacted by {entity} via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary."
+  },
+  "splash": {
+    "browse": "Browse Properties",
+    "touch": "Get In Touch",
+    "skip": "Skip Intro"
+  },
+  "hero": {
+    "eyebrow": "Palm Beach County, Florida",
+    "title": "Find your place in Palm Beach.",
+    "photoAlt": "Palm tree by the sea at sunset",
+    "placeholder": "City, ZIP code or neighborhood",
+    "search": "Search Homes",
+    "line1": "Local Expertise.",
+    "line2": "Serving buyers and sellers throughout Palm Beach County",
+    "buy": "Buy a Home",
+    "sell": "Sell a Home",
+    "value": "Get My Home Value"
+  },
+  "communities": {
+    "featured": "Featured Communities",
+    "all": "View All Communities",
+    "title": "Communities",
+    "intro": "Communities in Palm Beach County where Danieyis has represented home buyers.",
+    "photoAlt": "Home sold in {name}, Florida",
+    "sold": "Homes sold here",
+    "search": "Search Homes"
+  },
+  "values": {
+    "eyebrow": "Our Values",
+    "title": "What Defines Us",
+    "items": ["Integrity", "Client Commitment", "Results"]
+  },
+  "properties": {
+    "eyebrow": "Curated Selection",
+    "title": "Featured Properties",
+    "text": "A selection of homes successfully represented by Danieyis across Palm Beach, Miami and South Florida, highlighting a proven track record of closed transactions.",
+    "recentlySold": "Recently Sold",
+    "sold": "Sold",
+    "soldFor": "Sold for",
+    "buyer": "Buyer Representation",
+    "seller": "Seller Representation",
+    "bed": "Bed",
+    "bath": "Bath",
+    "types": { "singleFamily": "Single Family", "condo": "Condo", "townhome": "Townhome", "villa": "Villa" },
+    "details": "View details",
+    "more": "View More"
+  },
+  "about": {
+    "meet": "Meet {owner}",
+    "photoAlt": "{owner}, {ownerTitle}",
+    "bio": [
+      "Palm Beach County has been my home since 2009. It's where I've built my family, my career, and a business founded on integrity, dedication, and a genuine passion for helping others.",
+      "Before entering real estate, I spent over a decade in healthcare, where I developed the ability to listen, advocate for others, and navigate important decisions with compassion and precision. Today, those same values guide the way I serve my clients.",
+      "As the founder of {companyDisplay}, I built my company with a clear vision to deliver a more personal, transparent, and results driven real estate experience.",
+      "I approach every transaction as if it were my own. I genuinely enjoy the art of negotiation, identifying opportunities, and finding creative solutions that protect my clients' interests and help them achieve their goals.",
+      "Whether you're purchasing your first home, selling a cherished property, or expanding your investment portfolio, you can expect honest advice, strategic representation, and my personal commitment from our first conversation to well beyond closing.",
+      "As a mother, entrepreneur, and lifelong learner, I believe in discipline, continuous growth, and the importance of building something meaningful.",
+      "I look forward to being your trusted real estate broker for years to come."
+    ],
+    "cta": "Work With Me"
+  },
+  "valuation": {
+    "eyebrow": "Home Value",
+    "title": "What's Your Home Worth?",
+    "subtitle": "Discover your home's current market value with a complimentary, personalized market analysis from a local real estate professional.",
+    "address": "Property Address",
+    "type": "Property Type",
+    "types": ["Single Family Home", "Condo", "Townhouse", "Villa", "Other"],
+    "bedrooms": "Number of Bedrooms",
+    "bathrooms": "Number of Bathrooms",
+    "renovations": "Recent Renovations or Improvements",
+    "timeline": "Estimated Selling Timeline",
+    "timelines": ["ASAP", "1-3 months", "3-6 months", "6-12 months", "Just exploring"],
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "submit": "Get My Free Home Valuation",
+    "success": "Thank you for your request! We will review your property details and prepare a personalized market analysis. A member of our team will be in touch shortly."
+  },
+  "partners": {
+    "eyebrow": "Trusted Platforms",
+    "title": "Explore More Opportunities",
+    "text": "Access the most comprehensive property listings across South Florida through our trusted partner platforms.",
+    "explore": "Explore Listings",
+    "search": "Search Homes for Sale",
+    "imageAlt": "Luxury property"
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "Client Experiences",
+    "all": "View All Google Reviews",
+    "reviews": [
+      { "name": "LAURA GARCIA", "role": "Home Buyer", "content": "Dani is truly exceptional. She is honest, sincere, and genuinely cares about her clients. From the very beginning, she was always attentive and supportive during our home search. She was incredibly patient with us and consistently protected our interests." },
+      { "name": "Cartier Thomas", "role": "Tenant", "content": "I can't say enough good things about Danieyis Jimenez! Even though she was the landlord's agent, she made our rental process feel like we were her top priority from day one. She was incredibly kind, patient, professional, and genuinely caring." },
+      { "name": "Luna Feliciano", "role": "Home Buyer", "content": "Dani was absolutely incredible. She fought to get us all the best accommodations, she took her time to answer all our questions and concerns. She searched exactly for our needs and wants in every single home until we found the one." },
+      { "name": "Maria Rodriguez", "role": "Seller", "content": "Excellent service! Danieyis Jimenez made the process of selling our home so easy. Her knowledge of the Palm Beach market is unmatched. Highly recommend her for anyone looking for a professional and dedicated agent." },
+      { "name": "John Smith", "role": "Investor", "content": "Danieyis Jimenez is the best broker I've worked with in Florida. She understands the numbers and the market. Very responsive and always professional. A true partner for any real estate investor." }
+    ]
+  },
+  "startCta": {
+    "eyebrow": "Not sure where to start?",
+    "title": "Tell us about your real estate goals",
+    "text": "Answer a few quick questions and Danieyis will personally reach out with tailored guidance for your buying or selling journey.",
+    "button": "Looking to Buy or Sell?"
+  },
+  "contact": {
+    "title": "Let's Connect",
+    "subtitle": "Your Real Estate Journey Starts Here.",
+    "text": "Whether you're looking to buy, sell, invest, or simply explore your options, our team is here to provide expert guidance, personalized service, and professional support every step of the way.",
+    "phoneLabel": "Phone / WhatsApp",
+    "emailLabel": "Email",
+    "officeLabel": "Office",
+    "call": "Call Us",
+    "textUs": "Text Us",
+    "whatsapp": "WhatsApp",
+    "appointment": "Request an Appointment",
+    "formTitle": "Send a Message",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "language": "Preferred Language",
+    "languages": ["English", "Spanish"],
+    "interest": "I'm Interested In",
+    "interests": ["Buying", "Selling", "Renting", "Investing", "Home value", "Exploring"],
+    "message": "Message",
+    "submit": "Send Message",
+    "success": "Your information has been received. Danieyis will personally review your details and reach out to you shortly.",
+    "topics": {
+      "homes": "I'm looking for homes in: ",
+      "showing": "I would like to schedule a showing. Property address or link: ",
+      "info": "I would like more information about this property. Address or link: ",
+      "alert": "I would like to receive alerts for new properties. Cities, price range, bedrooms and bathrooms: "
+    }
+  },
+  "appointment": {
+    "title": "Request an Appointment",
+    "subtitle": "Tell us when works best for you. Danieyis will contact you to confirm the date and time.",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "date": "Preferred Date",
+    "time": "Preferred Time",
+    "message": "Message",
+    "submit": "Request an Appointment",
+    "success": "Thank you! We received your request. Danieyis will contact you to confirm the date and time of your appointment."
+  },
+  "footer": {
+    "tagline": "Real Estate With Integrity.",
+    "serving": "Serving Palm Beach County",
+    "rights": "All rights reserved."
+  },
+  "start": {
+    "step1": "Step 1",
+    "titleHtml": "Looking to <em>Buy</em> or <em>Sell</em>?",
+    "intro": "Answer a few quick questions and Danieyis will personally reach out.",
+    "iWant": "I want to",
+    "buy": "Buy a Property",
+    "sell": "Sell a Property",
+    "buyer": "Buyer",
+    "seller": "Seller",
+    "steps": {
+      "b1": { "title": "What are you looking to buy?", "options": ["House", "Condo", "Townhouse", "Open / Not sure yet"] },
+      "b2": { "title": "Approximately, what is your credit score?", "options": ["740+ (Excellent)", "700 - 739", "660 - 699", "620 - 659", "Below 620", "Not sure"] },
+      "b3": { "title": "What is your budget?", "label": "Approximate purchase price", "placeholder": "e.g. $450,000 - $600,000" },
+      "b4": { "title": "Which areas or zip codes interest you?", "label": "Cities, neighborhoods, or zip codes", "placeholder": "e.g. Palm Beach Gardens, Wellington, 33411, 33414..." },
+      "b5": { "title": "How much do you have for down payment?", "label": "Approximate amount (or percentage)", "placeholder": "e.g. $50,000 or 10%" },
+      "b6": { "title": "Are you currently working with another realtor?", "options": ["No", "Yes"] },
+      "b7": { "title": "Best time to reach you?", "options": ["Morning", "Afternoon", "Evening", "Anytime"] },
+      "b8": { "title": "Do you prefer text or call?", "options": ["Text", "Call", "Either"] },
+      "s1": { "title": "Property address", "label": "Street, City, State, Zip", "placeholder": "e.g. 123 Ocean Dr, Palm Beach, FL 33480" },
+      "s2": { "title": "When would you like to sell?", "options": ["ASAP", "1 - 3 months", "3 - 6 months", "6 - 12 months", "Just exploring"] },
+      "s3": { "title": "How much do you owe on the mortgage?", "label": "Approximate balance (or \"Paid off\")", "placeholder": "e.g. $220,000 or Paid off" },
+      "s4": { "title": "How old is the roof?", "options": ["0 - 5 years", "6 - 10 years", "11 - 15 years", "16+ years", "Not sure"] },
+      "s5": { "title": "Any liens or legal issues on the property?", "options": ["No", "Yes", "Not sure"], "label": "If yes, briefly describe (optional)", "placeholder": "Optional details..." },
+      "s6": { "title": "Is the property rented or vacant?", "options": ["Owner occupied", "Rented", "Vacant"] },
+      "s7": { "title": "When do you plan to move?", "label": "Approximate move date or plan", "placeholder": "e.g. After closing, June 2026, relocating..." },
+      "s8": { "title": "Best time to reach you?", "options": ["Morning", "Afternoon", "Evening", "Anytime"] },
+      "s9": { "title": "Do you prefer text or call?", "options": ["Text", "Call", "Either"] }
+    },
+    "almost": "Almost there",
+    "reachTitle": "How can Danieyis reach you?",
+    "reachText": "Your information is private and will only be used to contact you about your inquiry.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "consent": "By submitting, you agree to be contacted by {entity} via call, email, and text for real estate services.",
+    "seeOur": "See our",
+    "back": "Back",
+    "continue": "Continue",
+    "submit": "Submit"
+  },
+  "success": {
+    "eyebrow": "Message Received",
+    "title": "Thank You",
+    "line1": "Your information has been received.",
+    "line2": "Danieyis will personally review your details and reach out to you shortly.",
+    "home": "Return Home"
+  },
+  "search": {
+    "title": "Search Homes for Sale",
+    "subtitle": "Discover Your Next Home in South Florida.",
+    "buttons": {
+      "search": "Search Properties",
+      "save": "Save Property",
+      "showing": "Schedule a Showing",
+      "info": "Request Information",
+      "alert": "Create a Property Alert"
+    },
+    "lookingIn": "You're looking for homes in:",
+    "askDani": "Ask Dani About This Area",
+    "soonTitle": "Our home search is coming soon",
+    "soonText": "Soon you'll be able to search by city or zip code, filter by price, bedrooms, bathrooms and property type, and save your favorites here. In the meantime, tell us what you're looking for or browse these platforms.",
+    "saveSoon": "Saving favorites will be available when our home search launches. For now, send us the property and we'll follow up with you."
+  },
+  "join": {
+    "title": "Join Our Brokerage",
+    "subtitle": "Your Growth. Your Business. Our Support.",
+    "paragraphs": [
+      "At {companyDisplay}, we believe in building a community of ambitious real estate professionals who value integrity, accountability, collaboration, and continuous growth.",
+      "Whether you're an experienced agent or just beginning your real estate career, we are looking for individuals who are ready to grow, succeed, and build a business they are proud of."
+    ],
+    "cta": "Explore Opportunities",
+    "offerTitle": "What We Offer",
+    "offers": [
+      "Competitive commission structure",
+      "No monthly brokerage fees",
+      "Personalized mentorship",
+      "Lead generation opportunities",
+      "Marketing and technology support",
+      "Professional development",
+      "Direct broker access",
+      "Career growth opportunities",
+      "Collaborative work environment"
+    ],
+    "welcome": "Whether you're just starting out or have years of experience, we'd love to hear about your goals and what you're looking for in your next brokerage.",
+    "time": "About 3 minutes",
+    "stepOf": "Step {n} of 4",
+    "steps": ["Let's Get to Know You", "Licensing & Experience", "Production & Goals", "Finding the Right Fit"],
+    "fields": {
+      "name": "Full Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "city": "City of Residence",
+      "languages": "Languages Spoken",
+      "website": "Instagram or Professional Website (Optional)"
+    },
+    "languages": ["English", "Spanish", "Portuguese", "Haitian Creole", "French", "Other"],
+    "brokerageName": "Current Brokerage Name (Optional)",
+    "questions": {
+      "q1": { "title": "What is your current real estate license status?", "options": ["Active Florida license", "Inactive Florida license", "Currently in real estate school", "Applying for my Florida license", "Licensed in another state"] },
+      "q2": { "title": "How long have you been in real estate?", "options": ["Newly licensed", "Less than 1 year", "1 to under 3 years", "3 to under 5 years", "5+ years"] },
+      "q3": { "title": "Are you currently affiliated with a brokerage?", "options": ["Yes", "No"] },
+      "q4": { "title": "Are you planning to work in real estate full-time or part-time?", "options": ["Full-time", "Part-time", "Part-time with plans to transition to full-time"] },
+      "q5": { "title": "How many transactions have you closed in the past 12 months?", "options": ["0", "1–5", "6–10", "11–20", "21–30", "31+"] },
+      "q6": { "title": "What was your total sales volume in the past 12 months?", "options": ["No sales yet", "Under $1M", "$1M to under $3M", "$3M to under $5M", "$5M to under $10M", "$10M+"] },
+      "q7": { "title": "What is your annual real estate income goal?", "options": ["Under $25,000", "$25,000–$49,999", "$50,000–$74,999", "$75,000–$99,999", "$100,000–$149,999", "$150,000–$249,999", "$250,000+"] },
+      "q8": { "title": "How do you currently generate business?", "hint": "Select all that apply.", "options": ["Personal network", "Referrals", "Social media", "Paid leads", "Open houses", "Cold calling and prospecting", "Brokerage-provided leads", "Still building my business"] },
+      "q9": { "title": "What are you looking for in your next brokerage?", "hint": "Select all that apply.", "options": ["Better commission structure", "Mentorship and training", "Lead opportunities", "Marketing support", "Technology and CRM", "Broker availability", "Company culture", "Accountability and business planning", "Career growth"] },
+      "q10": { "title": "Which areas of real estate interest you most?", "hint": "Select all that apply.", "options": ["Residential sales", "Luxury real estate", "Investment properties", "New construction", "Rentals", "Commercial real estate", "First-time homebuyers"] },
+      "q11": { "title": "How many hours per week can you dedicate to your real estate business?", "options": ["Less than 10", "10–19", "20–29", "30–39", "40+"] },
+      "q12": { "title": "Are you comfortable using a CRM and following a structured lead follow-up system?", "options": ["Yes", "Yes, with training", "I’ve never used a CRM but I’m willing to learn", "No"] },
+      "q13": { "title": "What is your biggest challenge in real estate right now?" },
+      "q14": { "title": "Why are you interested in joining {companyDisplay}?" },
+      "q15": { "title": "When are you looking to join a new brokerage?", "options": ["Immediately", "Within 30 days", "In 31–60 days", "In 61–90 days", "Just exploring my options"] }
+    },
+    "consent": "By submitting, you agree to be contacted by {entity} via call, email, and text about your application.",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit My Application",
+    "successTitle": "Thank you for applying!",
+    "successText": "Danieyis will personally review your application and contact you to coordinate your interview.",
+    "homeEyebrow": "For Real Estate Agents"
+  },
+  "email": {
+    "subject": "Thank You for Your Interest in {companyDisplay}",
+    "greeting": "Hi {firstName},",
+    "greetingNoName": "Hello,",
+    "body": [
+      "Thank you for your interest in joining {companyDisplay}. I’m excited to learn more about your experience, your goals, and the business you want to build.",
+      "I’ll personally review your application and reach out to discuss how our brokerage could support your growth.",
+      "I look forward to connecting with you!"
+    ],
+    "closing": "Warm regards,"
+  },
+  "privacy": {
+    "eyebrow": "Legal",
+    "title": "Privacy Policy",
+    "intro": "Last updated: March 2026. This Privacy Policy describes how {entity} collects, uses, and protects your information when you use our website or real estate services.",
+    "sections": [
+      { "title": "1. Information We Collect", "text": "We may collect your name, email address, phone number, property preferences, and any information you provide when contacting us or completing forms on our website." },
+      { "title": "2. How We Use Your Information", "text": "We use your information to provide real estate services, respond to inquiries, send property alerts and marketing communications, and improve our website." },
+      { "title": "3. Text Messages and Emails (SMS Opt-In)", "text": "By submitting your contact information, you agree to receive calls, emails, and text messages from {entity} related to real estate services. Message and data rates may apply. Message frequency may vary. You can opt out at any time by replying STOP to any text message or using the unsubscribe link in our emails." },
+      { "title": "4. Sharing of Information", "text": "We do not sell your personal information. We may share it with service providers who help us operate our business, or as required by law." },
+      { "title": "5. Terms and Conditions - SMS Services", "text": "", "items": [
+        { "title": "Consent for SMS Communication", "text": "Information obtained as part of the SMS consent process will not be shared with third parties for marketing purposes." },
+        { "title": "Types of SMS Communications", "text": "If you consent to receive text messages, you may receive messages related to appointment reminders, follow-up messages, and billing inquiries." },
+        { "title": "Message Frequency", "text": "Message frequency may vary depending on your interactions with us." },
+        { "title": "Potential Fees", "text": "Standard message and data rates may apply depending on your mobile carrier plan." },
+        { "title": "Opt-In Method", "text": "You may opt in to receive SMS messages by submitting a website form or otherwise providing express consent to communicate with you." },
+        { "title": "Opt-Out Method", "text": "You can opt out at any time by replying STOP to any SMS message. You may also contact us directly to request removal from text communications." },
+        { "title": "Help", "text": "Reply HELP to any text message for assistance, or contact us through our website." }
+      ] },
+      { "title": "6. Data Security", "text": "We take reasonable measures to protect your personal information, but no method of transmission over the internet is completely secure." },
+      { "title": "7. Your Choices", "text": "You may contact us at any time to update your information, opt out of communications, or request that we delete your personal data where applicable by law." },
+      { "title": "8. Contact Us", "text": "If you have any questions about this Privacy Policy, please contact {entity} through the contact information provided on this website." }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { communities, salesIn } from '../data/communities';
+import { getDict, type Lang } from '../i18n';
+import { link } from '../i18n/paths';
+const { lang } = Astro.props as { lang: Lang };
+const { communities: t, properties: p, nav, meta } = getDict(lang);
+const btn = 'inline-block text-center font-semibold text-sm px-6 py-3 rounded-sm border border-forest transition-colors duration-300';
+---
+
+<Layout lang={lang} title={meta.communitiesTitle} description={meta.communitiesDescription} path="/communities">
+  <Header lang={lang} path="/communities" />
+  <main class="on-cream bg-logo text-forest pt-32 lg:pt-40 pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h1 class="font-semibold text-4xl lg:text-5xl mb-4">{t.title}</h1>
+        <p class="leading-relaxed max-w-2xl mx-auto">{t.intro}</p>
+        <div class="w-16 h-px bg-gold mx-auto mt-8"></div>
+      </div>
+
+      <div class="space-y-14">
+        {communities.map((c) => (
+            <section id={c.slug} class="scroll-target grid md:grid-cols-2 gap-6 md:gap-10 items-center">
+              <img src={c.image} alt={t.photoAlt.replace('{name}', c.name)} loading="lazy" class="w-full h-64 md:h-80 object-cover rounded-md bg-forest" />
+              <div>
+                <h2 class="font-semibold text-3xl mb-4">{c.name}</h2>
+                <p class="leading-relaxed mb-5">{c.description[lang]}</p>
+                <h3 class="font-semibold text-sm mb-2">{t.sold}</h3>
+                <ul class="text-sm space-y-1 mb-6">
+                  {salesIn(c.name).map((sale) => (
+                    <li>{sale.address} <span class="opacity-80">({sale.price ? `${p.soldFor} ${sale.price}` : p.recentlySold})</span></li>
+                  ))}
+                </ul>
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <a href={link(lang, '/search', `?q=${encodeURIComponent(c.name)}`)} aria-label={`${t.search}: ${c.name}`} class={`${btn} bg-forest text-white hover:bg-forest-dark`}>{t.search}</a>
+                  <a href={link(lang, '/', '#contact')} class={`${btn} hover:bg-forest hover:text-white`}>{nav.contact}</a>
+                </div>
+              </div>
+            </section>
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer lang={lang} path="/communities" />
+  <WhatsAppButton lang={lang} />
+</Layout>

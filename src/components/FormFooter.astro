@@ -1,0 +1,17 @@
+---
+// Botón, mensaje de error y consentimiento, comunes a los formularios del Home.
+import { getDict, type Lang } from '../i18n';
+import { link } from '../i18n/paths';
+import { site } from '../config/site';
+interface Props { lang: Lang; submit: string }
+const { lang, submit } = Astro.props;
+const t = getDict(lang);
+---
+
+<button type="submit" class="w-full bg-gold text-black font-semibold text-xs tracking-wider sm:tracking-[0.2em] uppercase py-4 px-3 sm:px-6 hover:bg-white transition-colors disabled:opacity-60">{submit}</button>
+<p data-status role="alert" hidden class="text-sm text-white bg-red-900/70 border border-red-300/40 px-4 py-3">
+  {t.common.errorSubmit} <a href={`tel:${site.phoneE164}`} class="underline whitespace-nowrap">{site.phoneDisplay}</a>.
+</p>
+<p class="text-white/80 text-xs leading-relaxed">
+  {t.common.consent} <a href={link(lang, '/privacy-policy')} class="underline">{t.common.privacyPolicy}</a>
+</p>

@@ -1,0 +1,86 @@
+---
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import SocialIcons from './SocialIcons.astro';
+import { getDict, type Lang } from '../i18n';
+import { link } from '../i18n/paths';
+import { mainNav, moreNav, contactNav } from '../config/navigation';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const t = getDict(lang).nav;
+const resolve = ({ key, path, suffix }: (typeof mainNav)[number]) => ({ label: t[key], href: link(lang, path, suffix) });
+const main = mainNav.map(resolve);
+const more = moreNav.map(resolve);
+const contact = resolve(contactNav);
+const button = 'inline-block bg-forest text-white font-semibold text-sm px-6 py-3 rounded-sm hover:bg-forest-dark transition-colors duration-300 whitespace-nowrap';
+---
+
+<nav class="on-cream fixed top-0 inset-x-0 z-50 bg-logo border-b border-forest/10" id="main-nav">
+  <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 h-20 lg:h-24">
+    <a href={link(lang, '/')}><Logo /></a>
+
+    <div class="hidden lg:flex items-center gap-7 xl:gap-9">
+      {main.map((item) => (
+        <a href={item.href} class="font-medium text-[15px] text-forest hover:text-forest-dark hover:underline underline-offset-8 decoration-gold decoration-2 whitespace-nowrap">{item.label}</a>
+      ))}
+      <a href={contact.href} class={button}>{contact.label}</a>
+      <LangSwitch lang={lang} path={path} />
+    </div>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <LangSwitch lang={lang} path={path} />
+      <button type="button" id="mobile-menu-btn" class="text-forest p-2" aria-label={t.openMenu} aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" class="on-cream hidden lg:hidden fixed inset-0 z-[60] overflow-y-auto bg-logo">
+  <div class="flex flex-col min-h-full">
+    <div class="flex items-center justify-between px-4 sm:px-6 h-20 flex-shrink-0 border-b border-forest/10">
+      <Logo />
+      <div class="flex items-center gap-2">
+        <LangSwitch lang={lang} path={path} />
+        <button type="button" id="mobile-close-btn" class="text-forest p-2" aria-label={t.closeMenu}>
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="flex flex-col items-center justify-center flex-1 gap-5 py-8 text-center">
+      {main.map((item) => <a href={item.href} class="font-medium mobile-link text-2xl text-forest">{item.label}</a>)}
+      <a href={contact.href} class:list={['mobile-link mt-2', button]}>{contact.label}</a>
+      <div class="w-12 h-px bg-gold my-1"></div>
+      {more.map((item) => <a href={item.href} class="mobile-link font-medium text-base text-forest py-1">{item.label}</a>)}
+    </div>
+    <div class="flex items-center justify-center gap-8 pb-10"><SocialIcons /></div>
+  </div>
+</div>
+
+<script>
+  const menu = document.getElementById('mobile-menu')!;
+  const openBtn = document.getElementById('mobile-menu-btn')!;
+  const closeBtn = document.getElementById('mobile-close-btn')!;
+
+  const toggle = (open: boolean) => {
+    menu.classList.toggle('hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    openBtn.setAttribute('aria-expanded', String(open));
+    (open ? closeBtn : openBtn).focus();
+  };
+  openBtn.addEventListener('click', () => toggle(true));
+  closeBtn.addEventListener('click', () => toggle(false));
+  menu.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', () => toggle(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.classList.contains('hidden')) toggle(false);
+  });
+  // Si la ventana crece hasta el menú de computadora, no dejar la página bloqueada.
+  matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches && !menu.classList.contains('hidden')) toggle(false);
+  });
+</script>

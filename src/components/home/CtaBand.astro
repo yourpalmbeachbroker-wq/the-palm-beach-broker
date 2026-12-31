@@ -1,0 +1,15 @@
+---
+// Franja con título y botón: se usa para el cuestionario y para Join Our Brokerage.
+interface Props { eyebrow: string; title: string; text: string; button: string; href: string; dark?: boolean }
+const { eyebrow, title, text, button, href, dark = false } = Astro.props;
+---
+
+<section class:list={['relative py-16 overflow-hidden', dark ? 'bg-forest-dark' : 'bg-forest']}>
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, rgba(201,168,76,0.4) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(201,168,76,0.3) 0%, transparent 50%);"></div>
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+    <p class="text-[#dbc071] tracking-widest uppercase text-xs mb-3">{eyebrow}</p>
+    <h2 class="font-semibold text-white text-2xl sm:text-3xl lg:text-4xl mb-4">{title}</h2>
+    <p class="text-white/80 text-sm sm:text-base mb-8 max-w-2xl mx-auto">{text}</p>
+    <a href={href} class="inline-block bg-gold text-forest-dark font-semibold text-xs tracking-widest uppercase py-4 px-6 sm:px-10 hover:bg-white transition-all duration-300 border border-gold">{button}</a>
+  </div>
+</section>

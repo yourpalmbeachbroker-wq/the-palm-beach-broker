@@ -1,0 +1,23 @@
+/*
+  TIPOGRAFÍA: única definición del sitio.
+  Para cambiarla: instala otra fuente de @fontsource-variable, reemplaza los dos @import,
+  actualiza --font-base y la precarga de src/layouts/Layout.astro.
+  Todo hereda de aquí: los componentes solo varían peso, tamaño y espaciado.
+  Los archivos se sirven desde el propio sitio, con font-display: swap.
+*/
+@import '@fontsource-variable/montserrat/wght.css';
+@import '@fontsource-variable/montserrat/wght-italic.css';
+
+/* Arial con las medidas de Montserrat: evita saltos mientras carga la fuente. */
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial');
+  ascent-override: 85.79%;
+  descent-override: 22.25%;
+  line-gap-override: 0%;
+  size-adjust: 112.83%;
+}
+
+:root {
+  --font-base: 'Montserrat Variable', 'Montserrat Fallback', system-ui, sans-serif;
+}

@@ -1,0 +1,54 @@
+---
+import PropertyCard from './PropertyCard.astro';
+import { sales } from '../../data/sales';
+import { getDict, type Lang } from '../../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = getDict(lang).properties;
+---
+
+<section id="properties" class="scroll-target relative py-24 overflow-hidden bg-forest-dark">
+  <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+    <source src="/2231485-uhd_3840_2160_24fps.mp4" type="video/mp4" />
+  </video>
+  <div class="properties-overlay"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12">
+      <p class="text-xs sm:text-sm tracking-[0.35em] uppercase text-gold mb-4 drop-shadow-[0_3px_10px_rgba(0,0,0,0.9)]">{t.eyebrow}</p>
+      <h2 class="font-semibold text-2xl sm:text-3xl md:text-4xl text-white mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">{t.title}</h2>
+      <p class="text-sm sm:text-base md:text-lg text-white/90 max-w-xl drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]">{t.text}</p>
+    </div>
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {sales.slice(0, 6).map((sale) => <PropertyCard sale={sale} lang={lang} />)}
+    </div>
+    <div id="properties-extra" class="hidden mt-8">
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {sales.slice(6).map((sale) => <PropertyCard sale={sale} lang={lang} />)}
+      </div>
+    </div>
+    <div class="text-center mt-12">
+      <button id="view-more-btn" type="button" class="inline-block bg-black/30 border border-gold text-gold px-10 py-4 text-xs tracking-[0.3em] uppercase hover:bg-gold hover:text-black transition-all duration-300">{t.more}</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const more = document.getElementById('view-more-btn')!;
+  more.addEventListener('click', () => {
+    const extra = document.getElementById('properties-extra')!;
+    extra.classList.remove('hidden');
+    more.remove();
+    extra.querySelector('a')?.focus({ preventScroll: true });
+  });
+
+  // Banda "Recently Sold": se anima una vez cuando la tarjeta entra en pantalla.
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      const badge = target.querySelector('.just-sold-banner')!;
+      badge.classList.replace('sale-badge-hidden', 'sale-badge-animate');
+      observer.unobserve(target);
+    }),
+    { threshold: 0.3 },
+  );
+  document.querySelectorAll('.just-sold-banner').forEach((badge) => observer.observe(badge.parentElement!));
+</script>

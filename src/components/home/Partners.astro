@@ -1,0 +1,59 @@
+---
+import { partners } from '../../data/partners';
+import { getDict, type Lang } from '../../i18n';
+import { link } from '../../i18n/paths';
+const { lang } = Astro.props as { lang: Lang };
+const t = getDict(lang).partners;
+const slides = [
+  'photo-1512917774080-9991f1c4c750',
+  'photo-1600596542815-ffad4c1539a9',
+  'photo-1600585154526-990dced4db0d',
+  'photo-1567496898669-ee935f5f647a',
+  'photo-1416331108676-a22ccb276e35',
+];
+---
+
+<section id="partners" class="relative overflow-hidden border-y border-forest/5 bg-forest-dark">
+  <div class="absolute inset-0 z-0" aria-hidden="true">
+    {slides.map((id, i) => (
+      <img src={`https://images.unsplash.com/${id}?w=1600&q=80`} alt="" loading="lazy" class={`slide-img absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === 0 ? 'opacity-100' : 'opacity-0'}`} />
+    ))}
+    <div class="absolute inset-0 bg-forest/85"></div>
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center mb-16">
+      <p class="text-gold tracking-widest uppercase text-sm mb-3">{t.eyebrow}</p>
+      <h2 class="font-semibold text-3xl sm:text-4xl text-white mb-4">{t.title}</h2>
+      <p class="text-white/80 tracking-wide text-sm max-w-xl mx-auto">{t.text}</p>
+      <div class="w-16 h-px bg-gold mx-auto mt-6"></div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center">
+      {partners.map((partner) => (
+        <a href={partner.url} target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center gap-4 transition-all duration-500 w-full max-w-[180px]">
+          <div class="w-full h-16 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-500 opacity-60 group-hover:opacity-100">
+            <img src={partner.logo} alt="" class="max-h-full max-w-full object-contain" loading="lazy" />
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="font-medium text-base text-white/90 group-hover:text-gold transition-colors">{partner.name}</span>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-white/70 group-hover:text-gold transition-colors mt-1">{t.explore}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="text-center mt-14">
+      <a href={link(lang, '/search')} class="inline-block border border-gold text-gold px-10 py-4 text-xs tracking-widest uppercase hover:bg-gold hover:text-forest-dark transition-all duration-300">{t.search}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const imgs = document.querySelectorAll('.slide-img');
+  let current = 0;
+  if (imgs.length > 1) {
+    setInterval(() => {
+      imgs[current].classList.replace('opacity-100', 'opacity-0');
+      current = (current + 1) % imgs.length;
+      imgs[current].classList.replace('opacity-0', 'opacity-100');
+    }, 4000);
+  }
+</script>

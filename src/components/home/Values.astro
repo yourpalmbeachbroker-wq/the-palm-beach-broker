@@ -1,0 +1,24 @@
+---
+import { getDict, type Lang } from '../../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = getDict(lang).values;
+---
+
+<section class="py-6 marble-values">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-5">
+      <p class="text-gold tracking-widest uppercase text-sm mb-2">{t.eyebrow}</p>
+      <h2 class="font-semibold text-2xl text-white">{t.title}</h2>
+      <div class="w-12 h-px bg-gold mx-auto mt-4"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      {t.items.map((item) => (
+        <div class="value-card text-center px-4 py-4 group transition-colors duration-300">
+          <span class="font-medium block text-2xl text-gold mb-2" aria-hidden="true">◆</span>
+          <h3 class="tracking-widest uppercase text-base font-semibold mb-2 value-label-shimmer">{item}</h3>
+          <div class="w-6 h-px bg-gold/50 mx-auto"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

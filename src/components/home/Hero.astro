@@ -1,0 +1,23 @@
+---
+import SearchBar from '../SearchBar.astro';
+import { getDict, type Lang } from '../../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = getDict(lang).hero;
+---
+
+<section id="hero" class="relative flex items-center overflow-hidden bg-forest-dark mt-20 lg:mt-24 min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-6rem)]">
+  {/* Fotograma del video del sitio, aprobado por Dani. */}
+  <picture>
+    <source media="(max-width: 640px)" srcset="/hero/palm-beach-mobile.jpg" />
+    <img src="/hero/palm-beach.jpg" alt={t.photoAlt} width="2400" height="1350" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" />
+  </picture>
+  <div class="hero-shade absolute inset-0"></div>
+
+  <div class="relative z-10 w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-4xl">
+      <p class="font-semibold text-white text-xs sm:text-sm uppercase tracking-[0.25em] sm:tracking-[0.35em] mb-5">{t.eyebrow}</p>
+      <h1 class="hero-title font-semibold text-white mb-9">{t.title}</h1>
+      <SearchBar lang={lang} />
+    </div>
+  </div>
+</section>

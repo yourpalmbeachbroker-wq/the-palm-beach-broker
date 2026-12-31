@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import Splash from '../components/home/Splash.astro';
+import Hero from '../components/home/Hero.astro';
+import Actions from '../components/home/Actions.astro';
+import FeaturedCommunities from '../components/home/FeaturedCommunities.astro';
+import Values from '../components/home/Values.astro';
+import Properties from '../components/home/Properties.astro';
+import About from '../components/home/About.astro';
+import HomeValuation from '../components/home/HomeValuation.astro';
+import Partners from '../components/home/Partners.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import CtaBand from '../components/home/CtaBand.astro';
+import Appointment from '../components/home/Appointment.astro';
+import Contact from '../components/home/Contact.astro';
+import { getDict, type Lang } from '../i18n';
+import { link } from '../i18n/paths';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = getDict(lang);
+---
+
+<Layout lang={lang} title={t.meta.homeTitle} description={t.meta.homeDescription} path="/" bodyClass="bg-white text-gray-900">
+  <Splash lang={lang} />
+  <Header lang={lang} path="/" />
+  <main>
+    <Hero lang={lang} />
+    <Actions lang={lang} />
+    <FeaturedCommunities lang={lang} />
+    <Values lang={lang} />
+    <Properties lang={lang} />
+    <About lang={lang} />
+    <HomeValuation lang={lang} />
+    <Partners lang={lang} />
+    <Testimonials lang={lang} />
+    <CtaBand {...t.startCta} href={link(lang, '/start')} />
+    <CtaBand dark eyebrow={t.join.homeEyebrow} title={t.join.title} text={t.join.subtitle} button={t.join.title} href={link(lang, '/join', '#apply')} />
+    <Contact lang={lang} />
+    <Appointment lang={lang} />
+  </main>
+  <Footer lang={lang} path="/" />
+  <WhatsAppButton lang={lang} />
+  <script>
+    import '../scripts/forms.ts';
+  </script>
+</Layout>

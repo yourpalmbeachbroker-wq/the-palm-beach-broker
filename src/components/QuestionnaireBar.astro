@@ -1,0 +1,18 @@
+---
+// Barra superior sencilla para /start y /success.
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import { link } from '../i18n/paths';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+---
+
+<header class="q-bar on-cream">
+  <a href={link(lang, '/')}><Logo class="h-[56px]" /></a>
+  <LangSwitch lang={lang} path={path} />
+</header>
+
+<style>
+  .q-bar { width: 100%; background: #FCFAED; border-bottom: 1px solid #c9a84c; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+</style>
