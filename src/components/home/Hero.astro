@@ -6,10 +6,10 @@ const t = getDict(lang).hero;
 ---
 
 <section id="hero" class="relative flex items-center overflow-hidden bg-forest-dark mt-20 lg:mt-24 min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-6rem)]">
-  {/* Foto provisional (fotograma del video del sitio). TODO_CONFIRMAR: foto definitiva; reemplazar los dos archivos de public/hero/ */}
+  {/* Fotograma del video del sitio, aprobado por Dani. */}
   <picture>
     <source media="(max-width: 640px)" srcset="/hero/palm-beach-mobile.jpg" />
-    <img src="/hero/palm-beach.jpg" alt="" width="2400" height="1350" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" />
+    <img src="/hero/palm-beach.jpg" alt={t.photoAlt} width="2400" height="1350" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" />
   </picture>
   <div class="hero-shade absolute inset-0"></div>
 

@@ -1,7 +1,7 @@
 # Configuración, pruebas y publicación
 
 ## Estado (30 de diciembre de 2026)
-Código terminado en la rama `nuevo-sitio`, salvo el logo original. Compila y pasan las pruebas. Los `TODO_CONFIRMAR` que quedan están en la lista de pendientes. Revisado en móvil y computadora, en inglés y español, con servicios simulados. El pull request hacia `main` está abierto; falta probar en la vista previa y no debe fusionarse antes.
+Código terminado en la rama `nuevo-sitio`. Compila y pasan las pruebas. No quedan `TODO_CONFIRMAR`. Revisado en móvil y computadora, en inglés y español, con servicios simulados. El pull request hacia `main` está abierto; falta probar en la vista previa y no debe fusionarse antes.
 
 ## Pendientes
 **Necesarios antes de publicar**
@@ -12,9 +12,7 @@ Código terminado en la rama `nuevo-sitio`, salvo el logo original. Compila y pa
 - [ ] Revisar las traducciones listadas en `_revisionHumana`, al inicio de `src/i18n/es.json`.
 
 **Esperan algo de Dani**
-- [ ] **Logo original**: SVG, o PNG de al menos 1500 px de ancho con fondo transparente. Hoy se usa `logo-transparente.png`, la captura de WhatsApp con el fondo quitado. Al recibirlo: cambiar `site.logo` y regenerar `public/favicon-512.png` y `public/og/`. No usar `Logos (7).png`, que es el de mayo.
-- [ ] **Foto del hero** (TODO_CONFIRMAR): la actual es un fotograma del video del sitio. Reemplazar los dos archivos de `public/hero/` (2400 x 1350 y 1080 x 1350).
-- [ ] **Descripción de las 8 comunidades** (TODO_CONFIRMAR), en inglés y español: `src/data/communities.ts`. En local y en la vista previa se ve un recuadro; en el sitio publicado, el espacio queda oculto.
+- [ ] **Aprobar los textos de las 8 comunidades**, en inglés y español: `src/data/communities.ts`. Son borradores, no los escribió Dani.
 - [ ] Confirmar la lista de comunidades y sus fotos (son de casas vendidas en cada una).
 - [ ] Tipos de propiedad, plazos de venta e idiomas: se quedan como están salvo que Dani diga otra cosa.
 
@@ -23,6 +21,7 @@ Código terminado en la rama `nuevo-sitio`, salvo el logo original. Compila y pa
 - Cargo: Founder & Licensed Real Estate Broker.
 - Dirección: 3038 S Jog Road, Greenacres, FL 33467.
 - Sin calendario en línea: las citas se piden con el formulario "Request an Appointment".
+- El logo y la foto del hero se quedan como están.
 - Beneficios de /join aprobados y visibles (`showBenefits: true`).
 - Consentimiento de /join aprobado y testimonios confirmados como reales.
 
