@@ -4,13 +4,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { communities, salesIn } from '../data/communities';
-import { TODO } from '../config/site';
 import { getDict, type Lang } from '../i18n';
 import { link } from '../i18n/paths';
 const { lang } = Astro.props as { lang: Lang };
 const { communities: t, properties: p, nav, meta } = getDict(lang);
-// Los textos pendientes se ven en local y en la vista previa, nunca en el sitio publicado.
-const showPending = process.env.CONTEXT !== 'production';
 const btn = 'inline-block text-center font-semibold text-sm px-6 py-3 rounded-sm border border-forest transition-colors duration-300';
 ---
 
@@ -25,16 +22,12 @@ const btn = 'inline-block text-center font-semibold text-sm px-6 py-3 rounded-sm
       </div>
 
       <div class="space-y-14">
-        {communities.map((c) => {
-          const description = c.description[lang];
-          return (
+        {communities.map((c) => (
             <section id={c.slug} class="scroll-target grid md:grid-cols-2 gap-6 md:gap-10 items-center">
               <img src={c.image} alt={t.photoAlt.replace('{name}', c.name)} loading="lazy" class="w-full h-64 md:h-80 object-cover rounded-md bg-forest" />
               <div>
                 <h2 class="font-semibold text-3xl mb-4">{c.name}</h2>
-                {description !== TODO
-                  ? <p class="leading-relaxed mb-5">{description}</p>
-                  : showPending && <p class="text-sm border-2 border-dashed border-gold px-4 py-3 mb-5">{TODO}: {t.pending}</p>}
+                <p class="leading-relaxed mb-5">{c.description[lang]}</p>
                 <h3 class="font-semibold text-sm mb-2">{t.sold}</h3>
                 <ul class="text-sm space-y-1 mb-6">
                   {salesIn(c.name).map((sale) => (
@@ -47,8 +40,7 @@ const btn = 'inline-block text-center font-semibold text-sm px-6 py-3 rounded-sm
                 </div>
               </div>
             </section>
-          );
-        })}
+        ))}
       </div>
     </div>
   </main>

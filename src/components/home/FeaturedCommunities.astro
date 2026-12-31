@@ -4,6 +4,8 @@ import { getDict, type Lang } from '../../i18n';
 import { link } from '../../i18n/paths';
 const { lang } = Astro.props as { lang: Lang };
 const t = getDict(lang).communities;
+// En las tarjetas va solo la primera frase; el texto completo está en /communities.
+const firstSentence = (text: string) => text.split(/(?<=\.)\s/)[0];
 ---
 
 <section id="communities" class="scroll-target on-cream bg-logo py-20">
@@ -13,10 +15,14 @@ const t = getDict(lang).communities;
     <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {communities.map((c) => (
         <li>
-          <a href={link(lang, '/communities', `#${c.slug}`)} class="group relative block h-64 overflow-hidden rounded-md bg-forest">
-            <img src={c.image} alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></span>
-            <span class="font-medium absolute inset-x-0 bottom-0 p-5 text-xl text-white">{c.name}</span>
+          <a href={link(lang, '/communities', `#${c.slug}`)} class="group flex flex-col h-full overflow-hidden rounded-md bg-white border border-forest/15 hover:border-gold transition-colors duration-300">
+            <span class="block h-44 overflow-hidden bg-forest">
+              <img src={c.image} alt={t.photoAlt.replace('{name}', c.name)} loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </span>
+            <span class="block p-5 text-forest">
+              <span class="block font-semibold text-lg mb-2">{c.name}</span>
+              <span class="block text-sm leading-relaxed">{firstSentence(c.description[lang])}</span>
+            </span>
           </a>
         </li>
       ))}

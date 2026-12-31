@@ -65,6 +65,7 @@
   "hero": {
     "eyebrow": "Condado de Palm Beach, Florida",
     "title": "Encuentra tu lugar en Palm Beach.",
+    "photoAlt": "Palmera frente al mar al atardecer",
     "placeholder": "Ciudad, código postal o zona",
     "search": "Buscar casas",
     "line1": "Experiencia local.",
@@ -80,8 +81,7 @@
     "intro": "Comunidades del condado de Palm Beach donde Danieyis ha representado a compradores.",
     "photoAlt": "Casa vendida en {name}, Florida",
     "sold": "Casas vendidas aquí",
-    "search": "Buscar casas",
-    "pending": "descripción de la comunidad, por escribir por Dani."
+    "search": "Buscar casas"
   },
   "values": {
     "eyebrow": "Nuestros valores",

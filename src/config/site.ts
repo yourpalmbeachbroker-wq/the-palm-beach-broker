@@ -1,9 +1,6 @@
 // Datos centrales del sitio. Cambia aquí y se actualiza en todas las páginas,
 // formularios, política de privacidad y correos automáticos.
 
-/** Marca lo que Dani debe completar. No se muestra en el sitio publicado. */
-export const TODO = 'TODO_CONFIRMAR';
-
 export type Lang = 'en' | 'es';
 
 export const site = {

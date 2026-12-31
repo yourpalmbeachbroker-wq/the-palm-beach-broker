@@ -52,6 +52,7 @@
   "hero": {
     "eyebrow": "Palm Beach County, Florida",
     "title": "Find your place in Palm Beach.",
+    "photoAlt": "Palm tree by the sea at sunset",
     "placeholder": "City, ZIP code or neighborhood",
     "search": "Search Homes",
     "line1": "Local Expertise.",
@@ -67,8 +68,7 @@
     "intro": "Communities in Palm Beach County where Danieyis has represented home buyers.",
     "photoAlt": "Home sold in {name}, Florida",
     "sold": "Homes sold here",
-    "search": "Search Homes",
-    "pending": "community description, to be written by Dani."
+    "search": "Search Homes"
   },
   "values": {
     "eyebrow": "Our Values",
