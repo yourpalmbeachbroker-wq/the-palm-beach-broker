@@ -73,7 +73,7 @@
 }
 .q .choice:hover { border-color: var(--gold); box-shadow: 0 6px 22px rgba(201,168,76,0.18); transform: translateY(-1px); }
 .q .choice.selected { background: var(--black); color: #fff; border-color: var(--black); }
-.q .choice .label-sm { display:block; font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+.q .choice .label-sm { display:block; font-size: 11px; letter-spacing: 0.2em; color: #6f5a17; text-transform: uppercase; margin-bottom: 4px; }
 .q input[type="text"], .q input[type="email"], .q input[type="tel"], .q input[type="number"], .q select, .q textarea {
   width: 100%;
   padding: 14px 16px;

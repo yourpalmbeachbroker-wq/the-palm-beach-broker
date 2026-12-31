@@ -11,6 +11,9 @@ Código terminado en la rama `nuevo-sitio`. Compila y pasan las pruebas. No qued
 - [ ] Preparar Follow Up Boss para candidatos (ver "En Follow Up Boss").
 - [ ] Revisar las traducciones listadas en `_revisionHumana`, al inicio de `src/i18n/es.json`.
 
+- [ ] Enviar una prueba del formulario de contacto: FUB crea la regla de Lead flow de cada fuente cuando llega su primer lead. La del cuestionario ya existe, asignada a Danieyis Jimenez.
+- [ ] Resolver el error de renovación del certificado SSL en Netlify > Domain management. El actual vence el 16 de febrero de 2027.
+
 **Esperan algo de Dani**
 - [ ] **Aprobar los textos de las 8 comunidades**, en inglés y español: `src/data/communities.ts`. Son borradores, no los escribió Dani.
 - [ ] Confirmar la lista de comunidades y sus fotos (son de casas vendidas en cada una).
